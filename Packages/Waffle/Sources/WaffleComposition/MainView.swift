@@ -21,6 +21,7 @@ public struct MainView: View {
     @Environment(\.openWindow) private var openWindow
     @Environment(\.dismissWindow) private var dismissWindow
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private let session: SessionController
     @State private var sidebarModel: SidebarModel
@@ -93,8 +94,8 @@ public struct MainView: View {
             .ignoresSafeArea(edges: .bottom)
             .background(Color.wafflePrimary.opacity(0.3))
             .toolbarTitleDisplayMode(.inline)
-            .animation(.snappy, value: grid.poppedCell)
-            .animation(.snappy, value: grid.selectedCell)
+            .waffleAnimation(.snappy, value: grid.poppedCell)
+            .waffleAnimation(.snappy, value: grid.selectedCell)
             .onAppear {
                 grid.contentBlocking.start()
                 if !grid.restoreFromSnapshotIfAvailable() {
@@ -264,7 +265,7 @@ public struct MainView: View {
                     reservedControlWidth: 450,
                     onSubmit: { grid.submitAddress(using: searchProvider) },
                     onEditingChanged: { editing in
-                        withAnimation(.snappy) { isEditingAddress = editing }
+                        withAnimation(WaffleMotion.animation(.snappy, reduceMotion: reduceMotion)) { isEditingAddress = editing }
                     }
                 )
             }
@@ -309,7 +310,6 @@ public struct MainView: View {
             }
         }
         .keyboardShortcut("f", modifiers: [.command, .shift])
-        .accessibilityLabel(fullScreenCell == nil ? Text("Enter fullscreen") : Text("Exit fullscreen"))
         .accessibilityHint(Text("Shows the selected cell by itself"))
     }
 

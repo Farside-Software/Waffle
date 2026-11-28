@@ -28,6 +28,12 @@ import WaffleFeatureSyrup
 
 public struct PhoneMainView: View {
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    /// The host text in the vertical address bar scales with the reader's text size, up to the
+    /// most the fixed-width strip can hold (the strip is a control and keeps its size; the
+    /// address card it opens and the Large Content Viewer show the full text).
+    @ScaledMetric(relativeTo: .subheadline) private var scaledHostTextSize: CGFloat = 15
+    private var hostTextSize: CGFloat { min(scaledHostTextSize, 26) }
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @Environment(\.verticalSizeClass) private var verticalSizeClass
 
@@ -236,10 +242,10 @@ public struct PhoneMainView: View {
         .ignoresSafeArea(.keyboard, edges: Self.isFoldableDevice && !inDeskMode ? .bottom : [])
         .background(Color.wafflePrimary.opacity(0.3).ignoresSafeArea())
         .observingHinge($hinge)
-        .animation(.snappy, value: isEditingAddress)
-        .animation(.snappy, value: showAddressCard)
-        .animation(.snappy, value: showLayoutsSheet)
-        .animation(.snappy, value: session.presentSyrupSheet)
+        .waffleAnimation(.snappy, value: isEditingAddress)
+        .waffleAnimation(.snappy, value: showAddressCard)
+        .waffleAnimation(.snappy, value: showLayoutsSheet)
+        .waffleAnimation(.snappy, value: session.presentSyrupSheet)
         .onAppear {
             grid.contentBlocking.start()
             if !grid.restoreFromSnapshotIfAvailable() {
@@ -362,10 +368,10 @@ public struct PhoneMainView: View {
                                 .offset(x: fold + 28, y: 12)
                         }
                     }
-                    .transition(.opacity)
+                    .waffleTransition(.opacity)
                 }
             }
-            .animation(.snappy, value: showSyrupOverSettings)
+            .waffleAnimation(.snappy, value: showSyrupOverSettings)
         }
         .sheet(isPresented: Binding(
             get: { showLayoutsSheet && !usesSidePanel },
@@ -433,7 +439,7 @@ public struct PhoneMainView: View {
             .clipShape(.rect(cornerRadius: 14))
             .shadow(color: .black.opacity(0.18), radius: 12, y: 4)
             .offset(x: panel.minX - origin.x, y: panel.minY - origin.y)
-            .transition(.move(edge: .trailing).combined(with: .opacity))
+            .waffleTransition(.move(edge: .trailing).combined(with: .opacity))
             .zIndex(2)
     }
 
@@ -537,7 +543,7 @@ public struct PhoneMainView: View {
                     .padding(.top, 12)
                 GeometryReader { g in
                     Text(host.isEmpty ? String(localized: "Search or enter a URL") : host)
-                        .font(.system(size: 15, weight: .medium))
+                        .font(.system(size: hostTextSize, weight: .medium))
                         .foregroundStyle(host.isEmpty ? .secondary : .primary)
                         .lineLimit(1)
                         .truncationMode(.middle)
@@ -556,6 +562,9 @@ public struct PhoneMainView: View {
         .glassEffect(.regular.interactive(), in: .capsule)
         .accessibilityLabel(Text(address.isEmpty ? "Address bar" : LocalizedStringKey(address)))
         .accessibilityHint(Text("Edit the address"))
+        .accessibilityShowsLargeContentViewer {
+            Label(host.isEmpty ? String(localized: "Search or enter a URL") : host, systemImage: address.isEmpty ? "magnifyingglass" : "globe")
+        }
     }
 
     private func bareHost(_ address: String) -> String {
@@ -591,7 +600,7 @@ public struct PhoneMainView: View {
                 .frame(width: width)
                 .offset(x: half.minX + (half.width - width) / 2 - origin.x, y: half.minY + 12 - origin.y)
         }
-        .transition(.opacity.combined(with: .scale(scale: 0.96, anchor: .top)))
+        .waffleTransition(.opacity.combined(with: .scale(scale: 0.96, anchor: .top)))
         .zIndex(4)
     }
 
@@ -691,7 +700,7 @@ public struct PhoneMainView: View {
                     onSubmit: { grid.submitAddress(using: searchProvider, toPaneID: editingPaneID) },
                     onEditingChanged: { editing in
                         editingPaneID = editing ? grid.selectedCell?.id : nil
-                        withAnimation(.snappy) { isEditingAddress = editing }
+                        withAnimation(WaffleMotion.animation(.snappy, reduceMotion: reduceMotion)) { isEditingAddress = editing }
                     },
                     dismissEditingToken: dismissEditingToken,
                     phoneStyle: true
@@ -1036,6 +1045,7 @@ public struct PhoneMainView: View {
 /// upright half is all web content.
 private struct DeskDeck: View {
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     let session: SessionController
     let sidebarModel: SidebarModel
     let mode: PaneMode
@@ -1092,7 +1102,7 @@ private struct DeskDeck: View {
                     onSubmit: { grid.submitAddress(using: searchProvider, toPaneID: editingPaneID) },
                     onEditingChanged: { editing in
                         editingPaneID = editing ? grid.selectedCell?.id : nil
-                        withAnimation(.snappy) { isEditingAddress = editing }
+                        withAnimation(WaffleMotion.animation(.snappy, reduceMotion: reduceMotion)) { isEditingAddress = editing }
                     },
                     dismissEditingToken: dismissEditingToken,
                     phoneStyle: true

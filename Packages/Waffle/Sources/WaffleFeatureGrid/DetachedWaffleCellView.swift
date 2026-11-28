@@ -11,10 +11,12 @@
 import SwiftUI
 import WebKit
 import WaffleCore
+import WaffleDesignSystem
 
 public struct DetachedWaffleCellView: View {
     @Environment(\.dismissWindow) private var dismissWindow
     @Environment(\.openWindow) private var openWindow
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     let waffleCell: WaffleCell
     /// Returns the popped cell to the grid (composition wires GridModel.popBack).
@@ -111,7 +113,7 @@ public struct DetachedWaffleCellView: View {
                             .buttonStyle(.plain)
                             .glassEffect(.regular.interactive(), in: .circle)
                             .accessibilityLabel(Text("Reload"))
-                            .transition(.scale.combined(with: .opacity))
+                            .waffleTransition(.scale.combined(with: .opacity))
                         }
 
                         AddressBarView(
@@ -124,7 +126,7 @@ public struct DetachedWaffleCellView: View {
                                 waffleCell.loadURL(urlString: final)
                             },
                             onEditingChanged: { editing in
-                                withAnimation(.snappy) { isEditingAddress = editing }
+                                withAnimation(WaffleMotion.animation(.snappy, reduceMotion: reduceMotion)) { isEditingAddress = editing }
                             }
                         )
                     }

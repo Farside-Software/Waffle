@@ -17,6 +17,7 @@ import WaffleDesignSystem
 
 public struct RearrangeWaffleView: View {
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     @State private var cells: [RearrangeCell] = []
     @State private var originalCells: [RearrangeCell] = []
@@ -81,7 +82,7 @@ public struct RearrangeWaffleView: View {
                 }
                 ToolbarItem(placement: .principal) {
                     Button(String(localized: "Reset"), systemImage: "arrow.uturn.backward") {
-                        withAnimation(.spring(response: 0.3)) {
+                        withAnimation(WaffleMotion.animation(.spring(response: 0.3), reduceMotion: reduceMotion)) {
                             cells = originalCells
                             swapSource = nil
                         }
@@ -148,7 +149,7 @@ public struct RearrangeWaffleView: View {
             .font(.subheadline)
             .foregroundStyle(.secondary)
             .contentTransition(.opacity)
-            .animation(.easeInOut(duration: 0.15), value: swapSource == nil)
+            .waffleAnimation(.easeInOut(duration: 0.15), value: swapSource == nil)
         }
     }
 
@@ -204,7 +205,7 @@ public struct RearrangeWaffleView: View {
             .reorderable()
         }
         .reorderContainer(for: RearrangeCell.self) { difference in
-            withAnimation(.spring(response: 0.3)) {
+            withAnimation(WaffleMotion.animation(.spring(response: 0.3), reduceMotion: reduceMotion)) {
                 applyReorder(difference)
             }
         }
@@ -232,14 +233,14 @@ public struct RearrangeWaffleView: View {
         guard source != id,
               let first = cells.firstIndex(where: { $0.id == source }),
               let second = cells.firstIndex(where: { $0.id == id }) else { return }
-        withAnimation(.spring(response: 0.3)) {
+        withAnimation(WaffleMotion.animation(.spring(response: 0.3), reduceMotion: reduceMotion)) {
             cells = GridLayout.swapped(cells, first, second)
         }
     }
 
     private func clearCell(_ id: RearrangeCell.ID) {
         guard let index = cells.firstIndex(where: { $0.id == id }) else { return }
-        withAnimation(.spring(response: 0.3)) {
+        withAnimation(WaffleMotion.animation(.spring(response: 0.3), reduceMotion: reduceMotion)) {
             cells[index].clear()
             if swapSource == id {
                 swapSource = nil
@@ -321,7 +322,7 @@ private struct RearrangeTileView: View {
                 .padding(1)
         }
         .scaleEffect(isSwapSource ? 1.02 : 1.0)
-        .animation(.spring(response: 0.3), value: isSwapSource)
+        .waffleAnimation(.spring(response: 0.3), value: isSwapSource)
         .contentShape(RoundedRectangle(cornerRadius: 14))
         .onTapGesture(perform: onTap)
         .contextMenu {

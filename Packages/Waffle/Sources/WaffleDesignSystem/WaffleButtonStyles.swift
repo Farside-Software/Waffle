@@ -28,8 +28,8 @@ public struct WafflePrimaryButtonStyle: ButtonStyle {
             )
             .foregroundStyle(colorScheme == .dark ? Color.waffleTertiary : Color.white)
             .scaleEffect(configuration.isPressed ? 0.97 : 1.0)
-            .animation(.easeInOut(duration: 0.15), value: configuration.isPressed)
-            .animation(.easeInOut(duration: 0.15), value: isHovered)
+            .waffleAnimation(.easeInOut(duration: 0.15), value: configuration.isPressed)
+            .waffleAnimation(.easeInOut(duration: 0.15), value: isHovered)
             .onHover { hovering in
                 isHovered = hovering
             }
@@ -59,8 +59,8 @@ public struct WaffleSecondaryButtonStyle: ButtonStyle {
                     .stroke(Color.waffleSecondary.opacity(isHovered ? 0.6 : (colorScheme == .dark ? 0.6 : 0.3)), lineWidth: 1)
             )
             .scaleEffect(configuration.isPressed ? 0.97 : 1.0)
-            .animation(.easeInOut(duration: 0.15), value: configuration.isPressed)
-            .animation(.easeInOut(duration: 0.15), value: isHovered)
+            .waffleAnimation(.easeInOut(duration: 0.15), value: configuration.isPressed)
+            .waffleAnimation(.easeInOut(duration: 0.15), value: isHovered)
             .onHover { hovering in
                 isHovered = hovering
             }
@@ -81,8 +81,8 @@ public struct WaffleListButtonStyle: ButtonStyle {
                     .fill(Color.accentColor.opacity(isHovered ? 0.08 : 0))
             )
             .scaleEffect(configuration.isPressed ? 0.98 : 1.0)
-            .animation(.easeInOut(duration: 0.12), value: configuration.isPressed)
-            .animation(.easeInOut(duration: 0.12), value: isHovered)
+            .waffleAnimation(.easeInOut(duration: 0.12), value: configuration.isPressed)
+            .waffleAnimation(.easeInOut(duration: 0.12), value: isHovered)
             .onHover { hovering in
                 isHovered = hovering
             }
@@ -104,8 +104,8 @@ public struct WaffleIconButtonStyle: ButtonStyle {
             )
             .foregroundStyle(isHovered ? Color.accentColor : Color.primary)
             .scaleEffect(configuration.isPressed ? 0.9 : 1.0)
-            .animation(.easeInOut(duration: 0.12), value: configuration.isPressed)
-            .animation(.easeInOut(duration: 0.12), value: isHovered)
+            .waffleAnimation(.easeInOut(duration: 0.12), value: configuration.isPressed)
+            .waffleAnimation(.easeInOut(duration: 0.12), value: isHovered)
             .onHover { hovering in
                 isHovered = hovering
             }

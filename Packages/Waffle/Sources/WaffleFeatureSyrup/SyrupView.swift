@@ -21,6 +21,8 @@ public struct SyrupView: View {
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.duoPanelDense) private var dense
     @Environment(\.dynamicTypeSize) private var typeSize
+    /// The Duo panel's title size, scaled with the reader's text size like the large title it replaces.
+    @ScaledMetric(relativeTo: .largeTitle) private var denseTitleSize: CGFloat = 38
     /// The unfolded Duo's panel at large text: the pitch loses its second paragraph and Buy and
     /// Restore sit side by side, so the 'Always free' card is not cut by the pinned buy area.
     private var tightPanel: Bool { dense && typeSize >= .xxLarge }
@@ -168,7 +170,6 @@ public struct SyrupView: View {
                 } label: {
                     Image(systemName: "xmark.circle.fill")
                         .font(.title2)
-                        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
                         .frame(width: 44, height: 44)
                         .contentShape(Rectangle())
                 }
@@ -194,7 +195,7 @@ public struct SyrupView: View {
                                 .foregroundStyle(colorScheme == .dark ? Color.wafflePrimary : Color.waffleTertiary)
                                 .accessibilityHidden(true)
                             Text(verbatim: "Syrup")
-                                .font(dense ? .system(size: 38, weight: .bold, design: .rounded) : .system(.largeTitle, design: .rounded, weight: .bold))
+                                .font(dense ? .system(size: denseTitleSize, weight: .bold, design: .rounded) : .system(.largeTitle, design: .rounded, weight: .bold))
                         }
 
                         Spacer(minLength: 12)
@@ -240,9 +241,8 @@ public struct SyrupView: View {
                 purchaseButtons
             }
             .multilineTextAlignment(.center)
-            // The pinned part stays at control size (like the bar): at the accessibility
-            // sizes the pitch above grows and scrolls, and Buy never shrinks the room for it.
-            .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
+            // The price and buttons scale with the reader's text size like the rest of the sheet;
+            // at the accessibility sizes the pitch above scrolls, so Buy and Restore stay reachable.
             .padding(.top, 10)
         }
         .padding(.horizontal)

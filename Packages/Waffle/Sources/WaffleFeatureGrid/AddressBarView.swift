@@ -11,6 +11,7 @@
 #if os(iOS)
 import SwiftUI
 import WaffleCore
+import WaffleDesignSystem
 
 public struct AddressBarView: View {
     /// The full address — the source of truth, written back on submit.
@@ -114,7 +115,7 @@ public struct AddressBarView: View {
         .frame(width: barWidth, height: AppConfiguration.barControlHeight)
         .clipShape(Capsule())
         .glassEffect(.regular, in: .capsule)
-        .animation(.snappy, value: isEditing)
+        .waffleAnimation(.snappy, value: isEditing)
         .accessibilityLabel(Text("Address bar"))
     }
 }

@@ -41,7 +41,7 @@ public struct WaffleGridView: View {
                             if fullscreenCell == waffleCell {
                                 Color.clear
                                     .frame(width: cellWidth, height: cellHeight)
-                                    .transition(.asymmetric(
+                                    .waffleTransition(.asymmetric(
                                         insertion: .move(edge: .trailing).combined(with: .opacity),
                                         removal: .move(edge: .trailing).combined(with: .opacity)
                                     ))
@@ -53,7 +53,7 @@ public struct WaffleGridView: View {
                                     requestPopBack: requestPopBack
                                 )
                                 .frame(width: cellWidth, height: cellHeight)
-                                .transition(.asymmetric(
+                                .waffleTransition(.asymmetric(
                                     insertion: .move(edge: .trailing).combined(with: .opacity),
                                     removal: .move(edge: .trailing).combined(with: .opacity)
                                 ))
@@ -62,16 +62,16 @@ public struct WaffleGridView: View {
                     }
                     .accessibilityElement(children: .contain)
                     .accessibilityLabel(Text("Row \(rowIndex + 1)"))
-                    .transition(.asymmetric(
+                    .waffleTransition(.asymmetric(
                         insertion: .move(edge: .bottom).combined(with: .opacity),
                         removal: .move(edge: .bottom).combined(with: .opacity)
                     ))
                 }
             }
         }
-        .animation(.snappy, value: model.rowCount)
-        .animation(.snappy, value: model.colCount)
-        .animation(.snappy, value: model.waffleRows.map { $0.map(\.id) })
+        .waffleAnimation(.snappy, value: model.rowCount)
+        .waffleAnimation(.snappy, value: model.colCount)
+        .waffleAnimation(.snappy, value: model.waffleRows.map { $0.map(\.id) })
     }
 }
 
@@ -163,7 +163,7 @@ struct WaffleCellContainer: View {
                         RoundedRectangle(cornerRadius: cornerRadius)
                             .fill(Color.accentColor.opacity(isHovered ? 0.08 : 0))
                     )
-                    .animation(.easeInOut(duration: 0.15), value: isHovered)
+                    .waffleAnimation(.easeInOut(duration: 0.15), value: isHovered)
                     .contentShape(Rectangle())
                     .onTapGesture {
                         model.select(waffleCell)
@@ -207,9 +207,9 @@ struct WaffleCellContainer: View {
                         style: StrokeStyle(lineWidth: 3, lineCap: .round)
                     )
                     .padding(1.5)
-                    .animation(.easeInOut(duration: 0.2), value: waffleCell.loadingProgress)
+                    .waffleAnimation(.easeInOut(duration: 0.2), value: waffleCell.loadingProgress)
                     .allowsHitTesting(false)
-                    .transition(.opacity)
+                    .waffleTransition(.opacity)
             }
         }
         .overlay(alignment: .topTrailing) {

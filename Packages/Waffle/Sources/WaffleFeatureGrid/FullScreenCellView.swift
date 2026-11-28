@@ -9,6 +9,7 @@
 #if os(iOS)
 import SwiftUI
 import WebKit
+import WaffleDesignSystem
 
 public struct FullScreenCellView: View {
     let model: GridModel
@@ -61,7 +62,7 @@ public struct FullScreenCellView: View {
                 .padding([.top, .horizontal])
             }
         }
-        .transition(.opacity)
+        .waffleTransition(.opacity)
         .shadow(radius: 5)
         .accessibilityLabel(Text("Fullscreen cell"))
     }

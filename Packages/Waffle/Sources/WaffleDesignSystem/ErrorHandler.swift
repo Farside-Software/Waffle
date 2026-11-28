@@ -93,13 +93,13 @@ struct ToastModifier: ViewModifier {
                             .shadow(color: .black.opacity(0.2), radius: 8, y: 4)
                     )
                     .padding(.bottom, bottomInset)
-                    .transition(.move(edge: .bottom).combined(with: .opacity))
+                    .waffleTransition(.move(edge: .bottom).combined(with: .opacity))
                     .onTapGesture {
                         onDismiss()
                     }
             }
         }
-        .animation(.spring(response: 0.3), value: message)
+        .waffleAnimation(.spring(response: 0.3), fade: true, value: message)
     }
 }
 

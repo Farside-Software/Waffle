@@ -9,6 +9,7 @@
 #if os(iOS)
 import SwiftUI
 import WaffleCore
+import WaffleDesignSystem
 
 public struct ContentBlockingMenu: View {
     let mode: ContentBlockingMode
@@ -85,7 +86,7 @@ struct BlockedCountBadge: View {
         .padding(.vertical, 4)
         .background(.regularMaterial, in: Capsule())
         .contentTransition(.numericText())
-        .animation(.snappy, value: count)
+        .waffleAnimation(.snappy, value: count)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text("\(count) items blocked"))
         .allowsHitTesting(false)

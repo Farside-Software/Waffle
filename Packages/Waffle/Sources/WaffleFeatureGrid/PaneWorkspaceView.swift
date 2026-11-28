@@ -111,8 +111,8 @@ public struct PaneWorkspaceView: View {
                 }
             }
             .coordinateSpace(.named("paneWorkspace"))
-            .animation(isDragging ? nil : .snappy(duration: 0.28), value: frames)
-            .animation(.snappy(duration: 0.28), value: focusedPaneID)
+            .waffleAnimation(isDragging ? nil : .snappy(duration: 0.28), value: frames)
+            .waffleAnimation(.snappy(duration: 0.28), value: focusedPaneID)
         }
     }
 
