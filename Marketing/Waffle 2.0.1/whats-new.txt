@@ -1,0 +1,4 @@
+Waffle now follows your text size everywhere, even the largest accessibility sizes.
+Text on the tour, Settings, the sidebar and Syrup wraps instead of being cut off.
+Waffle respects Reduce Motion: grids, panes and sheets fade or stay still.
+VoiceOver reads the Fullscreen button the way it appears on screen.
