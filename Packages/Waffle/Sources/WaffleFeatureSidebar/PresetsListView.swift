@@ -12,6 +12,7 @@ import WaffleCore
 import WaffleDesignSystem
 
 struct PresetsListView: View {
+    @Environment(\.dynamicTypeSize) private var typeSize
     var presets: [Preset]
     var isSyrupEnabled: Bool
     var requestSyrup: () -> Void
@@ -86,14 +87,21 @@ struct PresetsListView: View {
                                 }
                             }
                             .font(.caption)
+                            // A chip: it keeps its size and stays on one line.
+                            .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
+                            .lineLimit(1)
+                            .fixedSize()
                             .padding(.vertical, 8)
                             .padding(.horizontal)
                             .background(Color.waffleSecondary.opacity(0.28), in: Capsule())
                         }
-                        Spacer()
-                        Image(systemName: "arrow.right")
-                            .bold()
-                            .foregroundStyle(Color.primary)
+                        // The decorative arrow gives its room to the name at accessibility sizes.
+                        if !typeSize.isAccessibilitySize {
+                            Spacer()
+                            Image(systemName: "arrow.right")
+                                .bold()
+                                .foregroundStyle(Color.primary)
+                        }
                     }
                 }
                 .buttonStyle(.plain)

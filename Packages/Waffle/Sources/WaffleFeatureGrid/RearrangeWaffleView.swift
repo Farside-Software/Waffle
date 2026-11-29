@@ -18,6 +18,7 @@ import WaffleDesignSystem
 public struct RearrangeWaffleView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     @State private var cells: [RearrangeCell] = []
     @State private var originalCells: [RearrangeCell] = []
@@ -114,13 +115,18 @@ public struct RearrangeWaffleView: View {
     // MARK: - Header
 
     private var headerView: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            HStack {
+        let titleLayout = typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8))
+            : AnyLayout(HStackLayout())
+        return VStack(alignment: .leading, spacing: 8) {
+            // At accessibility sizes the title takes the line and the grid size sits under it,
+            // so the title wraps instead of truncating.
+            titleLayout {
                 Text("Rearrange Grid")
                     .font(.title2)
                     .fontWeight(.bold)
 
-                Spacer()
+                if !typeSize.isAccessibilitySize { Spacer() }
 
                 HStack(spacing: 4) {
                     Image(systemName: "square.grid.3x3")
@@ -132,6 +138,7 @@ public struct RearrangeWaffleView: View {
                 .padding(.horizontal, 10)
                 .padding(.vertical, 6)
                 .background(Color.waffleSecondary.opacity(0.3), in: Capsule())
+                .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
             }
 
             Group {
@@ -148,6 +155,7 @@ public struct RearrangeWaffleView: View {
             }
             .font(.subheadline)
             .foregroundStyle(.secondary)
+            .fixedSize(horizontal: false, vertical: true)
             .contentTransition(.opacity)
             .waffleAnimation(.easeInOut(duration: 0.15), value: swapSource == nil)
         }
@@ -305,11 +313,15 @@ private struct RearrangeTileView: View {
                 .padding(.horizontal, 10)
             }
         }
+        // The tiles are scaled miniatures of the real grid cells, so their labels keep control size.
+        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
         .clipShape(RoundedRectangle(cornerRadius: 14))
         .overlay(alignment: .topLeading) {
             Text(verbatim: "\(index + 1)")
                 .font(.caption2)
                 .fontWeight(.bold)
+                // A number in a fixed badge: it keeps the badge's size.
+                .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
                 .foregroundStyle(.white)
                 .frame(width: 22, height: 22)
                 .background(Color.waffleTertiary, in: Circle())

@@ -49,10 +49,12 @@ struct BookmarksListView: View {
                                     .foregroundStyle(.secondary)
                                     .lineLimit(typeSize.isAccessibilitySize ? nil : 1)
                             }
-                            Spacer()
-                            Image(systemName: "arrow.turn.down.right")
-                                .bold()
-                                .foregroundStyle(Color.primary)
+                            if !typeSize.isAccessibilitySize {
+                                Spacer()
+                                Image(systemName: "arrow.turn.down.right")
+                                    .bold()
+                                    .foregroundStyle(Color.primary)
+                            }
                         }
                     }
                     .buttonStyle(.plain)
