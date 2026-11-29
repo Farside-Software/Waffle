@@ -86,6 +86,8 @@ struct SettingsIconLabel: View {
         } icon: {
             Image(systemName: systemImage)
                 .font(.footnote.weight(.semibold))
+                // A glyph in a fixed tile: it keeps the tile's size while the row's text scales.
+                .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
                 .foregroundStyle(.white)
                 .frame(width: 28, height: 28)
                 .background(tint, in: RoundedRectangle(cornerRadius: 7, style: .continuous))

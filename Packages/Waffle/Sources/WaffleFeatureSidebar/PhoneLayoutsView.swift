@@ -35,6 +35,9 @@ struct PhoneLayoutsView: View {
     var onMoveBookmarks: ((IndexSet, Int) -> Void)?
 
     @Environment(\.duoPanelDense) private var dense
+    @Environment(\.dynamicTypeSize) private var typeSize
+    /// Row text is reading text: at accessibility sizes it wraps instead of truncating.
+    private var singleLine: Int? { typeSize.isAccessibilitySize ? nil : 1 }
 
     var body: some View {
         List {
@@ -104,6 +107,17 @@ struct PhoneLayoutsView: View {
             Image(systemName: icon)
                 .foregroundStyle(Color.waffleSecondary)
         }
+        // Last resort at the largest text sizes: the glyph steps above the title so a long
+        // title ("Bookmarks") wraps never mid-word.
+        let stackedTitle = VStack(alignment: .leading, spacing: 2) {
+            Image(systemName: icon)
+                .font(.title3)
+                .foregroundStyle(Color.waffleSecondary)
+                .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
+            Text(title)
+                .font(dense ? .title2.bold() : .title3.bold())
+                .foregroundStyle(.primary)
+        }
         let newMenu = Menu {
             menu()
         } label: {
@@ -126,6 +140,10 @@ struct PhoneLayoutsView: View {
                 titleLabel
                 newMenu
             }
+            VStack(alignment: .leading, spacing: 0) {
+                stackedTitle
+                newMenu
+            }
         }
         .textCase(nil)
     }
@@ -145,13 +163,13 @@ struct PhoneLayoutsView: View {
                 VStack(alignment: .leading, spacing: 4) {
                     Text(layoutName(preset))
                         .font(dense ? .title3.weight(.semibold) : .headline)
-                        .lineLimit(2)
+                        .lineLimit(typeSize.isAccessibilitySize ? nil : 2)
                         .multilineTextAlignment(.leading)
                     if !sites.isEmpty {
                         Text(verbatim: sites)
                             .font(dense ? .body : .subheadline)
                             .foregroundStyle(.secondary)
-                            .lineLimit(1)
+                            .lineLimit(singleLine)
                     }
                     paneCountLabel(preset)
                 }
@@ -261,11 +279,11 @@ struct PhoneLayoutsView: View {
                     Text(bookmark.title.isEmpty ? bookmark.urlString : bookmark.title)
                         .font(dense ? .title3 : .body)
                         .bold()
-                        .lineLimit(1)
+                        .lineLimit(singleLine)
                     Text(bookmark.urlString)
                         .font(dense ? .subheadline : .caption)
                         .foregroundStyle(.secondary)
-                        .lineLimit(1)
+                        .lineLimit(singleLine)
                 }
                 Spacer()
                 Image(systemName: "arrow.turn.down.right")

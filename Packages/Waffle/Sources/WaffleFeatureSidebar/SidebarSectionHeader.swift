@@ -15,17 +15,24 @@ struct SidebarSectionHeader: View {
     let primaryAction: (label: LocalizedStringKey, icon: String, action: () -> Void)
     let secondaryAction: (label: LocalizedStringKey, icon: String, action: () -> Void)
 
+    @Environment(\.dynamicTypeSize) private var typeSize
+
     var body: some View {
-        HStack {
+        // At accessibility text sizes the title gets the whole line (wrapping, never truncating)
+        // and New sits under it; the glyph tile and the button keep their size.
+        let layout = typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8))
+            : AnyLayout(HStackLayout())
+        layout {
             Group {
                 WaffleSymbolTile(systemImage: icon, side: 40)
                 Text(title)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.6)
+                    .lineLimit(typeSize.isAccessibilitySize ? nil : 1)
+                    .minimumScaleFactor(typeSize.isAccessibilitySize ? 1 : 0.6)
             }
             .font(.system(.title2, design: .rounded, weight: .bold))
 
-            Spacer()
+            if !typeSize.isAccessibilitySize { Spacer() }
 
             Menu {
                 Button(primaryAction.label, systemImage: primaryAction.icon) { primaryAction.action() }
@@ -34,6 +41,7 @@ struct SidebarSectionHeader: View {
                 Label("New", systemImage: "plus")
                     .lineLimit(1)
                     .fixedSize()
+                    .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
             }
             .menuStyle(.button)
             .buttonStyle(.waffleSecondary)

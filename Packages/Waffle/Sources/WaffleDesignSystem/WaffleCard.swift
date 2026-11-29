@@ -39,6 +39,8 @@ public struct WaffleSymbolTile: View {
     public var body: some View {
         Image(systemName: systemImage)
             .font(.body.weight(.semibold))
+            // A glyph in a fixed tile: it keeps the tile's size while text beside it scales.
+            .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
             .symbolRenderingMode(.hierarchical)
             // Dark brown on light, the pale gold on dark.
             .foregroundStyle(.waffleInk)

@@ -17,6 +17,7 @@ struct OnboardingSplash: View {
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     private static var hasPlayedEntrance = false
 
@@ -31,6 +32,63 @@ struct OnboardingSplash: View {
     private var side: CGFloat { horizontalSizeClass == .regular ? 200 : 160 }
 
     var body: some View {
+        // Accessibility text sizes: the absolute positions below assume the default text height, so
+        // the mark, the text and the button flow in a column instead (scrolling if they must). That
+        // includes the unfolded Duo, where the split layout would need the default text height.
+        if typeSize.isAccessibilitySize {
+            accessibleBody
+                .onAppear(perform: runEntrance)
+        } else {
+            positionedBody
+        }
+    }
+
+    private var accessibleBody: some View {
+        let content = VStack(spacing: 20) {
+            WaffleMark(bodyProgress: body0, rowProgress: rows, butterProgress: butter)
+                .frame(width: side, height: side)
+            VStack(spacing: 14) {
+                Text("Waffle")
+                    .font(.system(.largeTitle, design: .rounded, weight: .bold))
+                    .accessibilityAddTraits(.isHeader)
+                Text("Browse the web in a grid, not in tabs.")
+                    .font(.title3)
+                    .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
+            }
+            .accessibilityElement(children: .combine)
+            .opacity(showsText ? 1 : 0)
+            continueButton
+                .opacity(showsButton ? 1 : 0)
+        }
+        .padding(.horizontal, 32)
+        .padding(.vertical, 24)
+        .frame(maxWidth: 520)
+        .frame(maxWidth: .infinity)
+        return ZStack {
+            OnboardingStyle.background.ignoresSafeArea()
+            ViewThatFits(in: .vertical) {
+                content.frame(maxHeight: .infinity)
+                ScrollView { content }.scrollBounceBehavior(.basedOnSize)
+            }
+        }
+    }
+
+    private var continueButton: some View {
+        Button(action: onContinue) {
+            HStack(spacing: 8) {
+                Text("Get Started")
+                Image(systemName: "arrow.right").accessibilityHidden(true)
+            }
+            .font(.headline)
+            .frame(maxWidth: .infinity)
+        }
+        .onboardingPrimaryButton()
+        .keyboardShortcut(.defaultAction)
+        .accessibilityIdentifier("continueButton")
+    }
+
+    private var positionedBody: some View {
         ZStack {
             OnboardingStyle.background.ignoresSafeArea()
 
@@ -61,8 +119,10 @@ struct OnboardingSplash: View {
                 }
                 .accessibilityElement(children: .combine)
                 .padding(.horizontal, 32)
-                .frame(width: min(520, columnWidth(proxy)))
-                .position(x: centerX, y: onFold ? proxy.size.height / 2 - 40 : proxy.size.height / 2 + side / 2 + 70 - lift)
+                // Anchored at its top, just under the mark: at large text sizes the block grows downward
+                // instead of rising over the mark.
+                .frame(width: min(520, columnWidth(proxy)), height: 420, alignment: onFold ? .center : .top)
+                .position(x: centerX, y: onFold ? proxy.size.height / 2 - 40 : proxy.size.height / 2 + side / 2 + 28 - lift + 210)
                 .opacity(showsText ? 1 : 0)
                 .offset(y: showsText ? 0 : 10)
             }

@@ -93,33 +93,45 @@ public struct SyrupView: View {
                         .foregroundStyle(.secondary)
                         .multilineTextAlignment(.center)
                         .padding(.horizontal)
+
+                    if typeSize.isAccessibilitySize {
+                        padBuyArea
+                    }
                 }
                 .padding(.bottom, 8)
             }
             .scrollBounceBehavior(.basedOnSize)
 
-            VStack(spacing: 10) {
-                if let price = store.product?.displayPrice {
-                    Text("Only \(price). One time. No subscription!")
-                        .font(.headline)
-                } else {
-                    Text("Loading price…")
-                        .font(.headline)
-                }
-
-                if let msg = store.errorMessage {
-                    Text(msg)
-                        .font(.footnote)
-                        .foregroundStyle(.red)
-                }
-
-                purchaseButtons
+            if !typeSize.isAccessibilitySize {
+                padBuyArea.padding(.top, 10)
             }
-            .multilineTextAlignment(.center)
-            .padding(.top, 10)
         }
         .padding()
         .frame(minWidth: 420, minHeight: 520)
+    }
+
+    /// The price, any error and the buy buttons. Pinned under the pitch normally; at accessibility
+    /// text sizes it moves into the scrolling pitch so the price and buttons are never squeezed or truncated.
+    private var padBuyArea: some View {
+        VStack(spacing: 10) {
+            if let price = store.product?.displayPrice {
+                Text("Only \(price). One time. No subscription!")
+                    .font(.headline)
+                    .fixedSize(horizontal: false, vertical: true)
+            } else {
+                Text("Loading price…")
+                    .font(.headline)
+            }
+
+            if let msg = store.errorMessage {
+                Text(msg)
+                    .font(.footnote)
+                    .foregroundStyle(.red)
+            }
+
+            purchaseButtons
+        }
+        .multilineTextAlignment(.center)
     }
 
     private var purchaseButtons: some View {
@@ -137,6 +149,7 @@ public struct SyrupView: View {
                     if store.isLoading { ProgressView() }
                     Text("Buy Syrup")
                         .bold()
+                        .fixedSize(horizontal: false, vertical: true)
                 }
             }
             .buttonStyle(.wafflePrimary)
@@ -151,6 +164,7 @@ public struct SyrupView: View {
                 }
             } label: {
                 Text("Restore Purchases")
+                    .fixedSize(horizontal: false, vertical: true)
             }
             .buttonStyle(.waffleSecondary)
             .disabled(store.isLoading)
@@ -215,6 +229,10 @@ public struct SyrupView: View {
                             .foregroundStyle(.secondary)
                             .multilineTextAlignment(.center)
 
+                        if typeSize.isAccessibilitySize {
+                            phoneBuyArea.padding(.top, 16)
+                        }
+
                         Spacer(minLength: 0)
                     }
                     .padding(.bottom, 8)
@@ -224,29 +242,37 @@ public struct SyrupView: View {
                 .scrollIndicators(.visible)
             }
 
-            VStack(spacing: 10) {
-                // Never a hardcoded price: the live StoreKit price, or neutral wording.
-                if let price = store.product?.displayPrice {
-                    Text("\(price), one time. No subscription.")
-                        .font(.headline)
-                } else {
-                    Text("A one-time purchase. No subscription.")
-                        .font(.headline)
-                }
-                if let msg = store.errorMessage {
-                    Text(msg)
-                        .font(.footnote)
-                        .foregroundStyle(.red)
-                }
-                purchaseButtons
+            if !typeSize.isAccessibilitySize {
+                phoneBuyArea.padding(.top, 10)
             }
-            .multilineTextAlignment(.center)
-            // The price and buttons scale with the reader's text size like the rest of the sheet;
-            // at the accessibility sizes the pitch above scrolls, so Buy and Restore stay reachable.
-            .padding(.top, 10)
         }
         .padding(.horizontal)
         .padding(.bottom)
+    }
+
+    /// The price, any error and the buy buttons. They scale with the reader's text size like the rest
+    /// of the sheet. Pinned under the pitch normally; at accessibility sizes they move into the
+    /// scrolling pitch, so nothing is squeezed or truncated and Buy and Restore are a scroll away.
+    private var phoneBuyArea: some View {
+        VStack(spacing: 10) {
+            // Never a hardcoded price: the live StoreKit price, or neutral wording.
+            if let price = store.product?.displayPrice {
+                Text("\(price), one time. No subscription.")
+                    .font(.headline)
+                    .fixedSize(horizontal: false, vertical: true)
+            } else {
+                Text("A one-time purchase. No subscription.")
+                    .font(.headline)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            if let msg = store.errorMessage {
+                Text(msg)
+                    .font(.footnote)
+                    .foregroundStyle(.red)
+            }
+            purchaseButtons
+        }
+        .multilineTextAlignment(.center)
     }
 
     // MARK: - iPhone and iPhone Duo

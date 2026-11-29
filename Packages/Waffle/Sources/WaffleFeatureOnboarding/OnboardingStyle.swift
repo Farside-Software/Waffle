@@ -14,6 +14,8 @@ import WaffleDesignSystem
 enum OnboardingStyle {
     static let readableWidth: CGFloat = 560
     static let cardRadius: CGFloat = 20
+    /// The largest text size a mock control grows to, matching the real toolbar's `controlTypeLimit`.
+    static let controlTypeLimit = DynamicTypeSize.xxxLarge
 
     /// Gold-brown ink for symbols and the active page dot: dark brown on light, the pale gold on dark.
     static var ink: Color { .waffleInk }
@@ -58,11 +60,18 @@ struct SelectionOutline: ViewModifier {
                     .shadow(color: isSelected ? Color.waffleSecondary.opacity(0.5) : .clear, radius: 6)
             }
             .scaleEffect(isSelected ? 1.02 : 1)
-            .animation(.spring(response: 0.3, dampingFraction: 0.75), value: isSelected)
+            .waffleAnimation(.spring(response: 0.3, dampingFraction: 0.75), value: isSelected)
     }
 }
 
 extension View {
+    /// Pieces of a miniature that stand in for controls (the mock address bar, steppers, pickers,
+    /// layout chips) keep the size of the real controls: the same cap the real toolbar uses.
+    /// The page's reading text (titles, explanations, rows) is not capped and keeps scaling.
+    func demoControlSize() -> some View {
+        dynamicTypeSize(...OnboardingStyle.controlTypeLimit)
+    }
+
     func selectionOutline(_ isSelected: Bool, cornerRadius: CGFloat = 12) -> some View {
         modifier(SelectionOutline(isSelected: isSelected, cornerRadius: cornerRadius))
     }

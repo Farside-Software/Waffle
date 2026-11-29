@@ -20,12 +20,23 @@ struct OnboardingPageView: View {
     var indicator: AnyView?
     var footer: AnyView?
 
+    @Environment(\.dynamicTypeSize) private var typeSize
+
     static func isWide(_ size: CGSize) -> Bool { size.width >= 640 && size.height < size.width * 0.8 }
     private var isWide: Bool { Self.isWide(size) }
 
     var body: some View {
         if isWide {
             wide
+        } else if typeSize.isAccessibilitySize {
+            // Accessibility sizes: the reading text keeps scaling and wraps, so the page scrolls
+            // rather than dropping detail or truncating titles; the miniature stays a control-sized card.
+            // The decorative symbol tile steps aside so the miniature comes into view sooner.
+            ScrollView {
+                stacked(compact: true, tile: false)
+            }
+            .scrollBounceBehavior(.basedOnSize)
+            .scrollIndicatorsFlash(onAppear: true)
         } else {
             ViewThatFits(in: .vertical) {
                 stacked(compact: false)
@@ -44,9 +55,9 @@ struct OnboardingPageView: View {
 
     // MARK: Layouts
 
-    private func stacked(compact: Bool, tight: Bool = false, showsDemo: Bool = true) -> some View {
+    private func stacked(compact: Bool, tight: Bool = false, showsDemo: Bool = true, tile: Bool = true) -> some View {
         VStack(spacing: compact ? 14 : 22) {
-            OnboardingPageHeader(page: page, compact: compact)
+            OnboardingPageHeader(page: page, compact: compact, showsTile: tile)
             if showsDemo { demo(compact: compact) }
             if !page.features.isEmpty {
                 featureCard(compact: compact, detail: !tight)
@@ -76,6 +87,15 @@ struct OnboardingPageView: View {
                         .padding(.bottom, 8)
                 }
                 GeometryReader { column in
+                    if typeSize.isAccessibilitySize {
+                        // Accessibility sizes: scroll with the full text instead of dropping detail.
+                        ScrollView {
+                            textColumn(compact: false, large: false, dense: dense, height: column.size.height)
+                        }
+                        .scrollBounceBehavior(.basedOnSize)
+                        .scrollIndicatorsFlash(onAppear: true)
+                        .frame(width: column.size.width, height: column.size.height)
+                    } else {
                     ViewThatFits(in: .vertical) {
                         if dense {
                             textColumn(compact: false, large: true, dense: true, height: column.size.height)
@@ -91,6 +111,7 @@ struct OnboardingPageView: View {
                         .scrollIndicatorsFlash(onAppear: true)
                     }
                     .frame(width: column.size.width, height: column.size.height)
+                    }
                 }
                 if dense {
                     indicator.padding(.top, 6)
@@ -252,14 +273,17 @@ struct OnboardingFeatureRow: View {
     /// False in the tight tiers: the title alone.
     var showsDetail = true
 
-    @ScaledMetric(relativeTo: .body) private var largeGlyphBox: CGFloat = 48
-    @ScaledMetric(relativeTo: .body) private var glyphBox: CGFloat = 36
+    @Environment(\.dynamicTypeSize) private var typeSize
+    // The symbol tile is a glyph, not reading text: it keeps its size (the text beside it scales and wraps).
+    private let largeGlyphBox: CGFloat = 48
+    private let glyphBox: CGFloat = 36
 
     var body: some View {
         let glyph = large ? largeGlyphBox : glyphBox
         HStack(spacing: large ? 16 : 14) {
             Image(systemName: feature.systemImage)
                 .font((large ? Font.title3 : Font.body).weight(.semibold))
+                .dynamicTypeSize(...OnboardingStyle.controlTypeLimit)
                 .symbolRenderingMode(.hierarchical)
                 .foregroundStyle(OnboardingStyle.ink)
                 .frame(width: glyph, height: glyph)
@@ -268,8 +292,8 @@ struct OnboardingFeatureRow: View {
 
             VStack(alignment: .leading, spacing: 2) {
                 Text(feature.title).font((large ? Font.title3 : Font.body).weight(.semibold))
-                    .lineLimit(showsDetail ? nil : 1)
-                    .minimumScaleFactor(showsDetail ? 1 : 0.7)
+                    .lineLimit(showsDetail || typeSize.isAccessibilitySize ? nil : 1)
+                    .minimumScaleFactor(showsDetail || typeSize.isAccessibilitySize ? 1 : 0.7)
                 if showsDetail {
                     Text(feature.detail)
                         .font(large ? .body : .subheadline)

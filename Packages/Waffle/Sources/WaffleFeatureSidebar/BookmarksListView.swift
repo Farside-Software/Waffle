@@ -8,6 +8,7 @@ import SwiftUI
 import WaffleCore
 
 struct BookmarksListView: View {
+    @Environment(\.dynamicTypeSize) private var typeSize
     var bookmarks: [Bookmark]
     var applyBookmark: (Bookmark) -> Void
     var onEdit: (Bookmark) -> Void
@@ -42,11 +43,11 @@ struct BookmarksListView: View {
                             VStack(alignment: .leading) {
                                 Text(bm.title.isEmpty ? bm.urlString : bm.title)
                                     .bold()
-                                    .lineLimit(1)
+                                    .lineLimit(typeSize.isAccessibilitySize ? nil : 1)
                                 Text(bm.urlString)
                                     .font(.caption)
                                     .foregroundStyle(.secondary)
-                                    .lineLimit(1)
+                                    .lineLimit(typeSize.isAccessibilitySize ? nil : 1)
                             }
                             Spacer()
                             Image(systemName: "arrow.turn.down.right")

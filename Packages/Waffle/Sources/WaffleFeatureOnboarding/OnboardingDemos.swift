@@ -77,6 +77,7 @@ struct DemoCell: View {
             .selectionOutline(isSelected)
         }
         .buttonStyle(.plain)
+        .demoControlSize()
         .accessibilityLabel(Text(verbatim: site.address))
         .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
@@ -107,7 +108,8 @@ struct DemoAddressBar: View {
         }
         .padding(10)
         .background(Color(uiColor: .tertiarySystemFill).opacity(0.5), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
-        .animation(.easeInOut(duration: 0.2), value: address)
+        .waffleAnimation(.easeInOut(duration: 0.2), value: address)
+        .demoControlSize()
     }
 }
 
@@ -144,8 +146,8 @@ struct DemoGrid: View {
         }
         .frame(height: fills ? nil : CGFloat(rows) * (compact ? 56 : 68) + CGFloat(rows - 1) * 8)
         .frame(maxHeight: fills ? .infinity : nil)
-        .animation(.spring(response: 0.4, dampingFraction: 0.8), value: rows)
-        .animation(.spring(response: 0.4, dampingFraction: 0.8), value: columns)
+        .waffleAnimation(.spring(response: 0.4, dampingFraction: 0.8), value: rows)
+        .waffleAnimation(.spring(response: 0.4, dampingFraction: 0.8), value: columns)
     }
 }
 
@@ -179,6 +181,7 @@ struct ShapeDemo: View {
                 stepper("Rows", value: $rows)
                 stepper("Columns", value: $columns)
             }
+            .demoControlSize()
             DemoGrid(rows: rows, columns: columns, selected: $selected, locksBeyondFree: true, compact: compact)
             Text(rows > AppConfiguration.maxFreeRows || columns > AppConfiguration.maxFreeCols
                  ? "Cells with a drop are Syrup: larger grids unlock them."
@@ -225,14 +228,16 @@ struct LibraryDemo: View {
     @State private var tab = Tab.bookmarks
     @State private var opened: String?
     @Environment(\.demoFills) private var fills
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         VStack(spacing: 10) {
-            Picker("Library", selection: $tab.animation()) {
+            Picker("Library", selection: $tab.animation(WaffleMotion.animation(.default, reduceMotion: reduceMotion))) {
                 Text("Bookmarks").tag(Tab.bookmarks)
                 Text("Presets").tag(Tab.presets)
             }
             .pickerStyle(.segmented)
+            .demoControlSize()
 
             VStack(spacing: 0) {
                 switch tab {
@@ -252,6 +257,7 @@ struct LibraryDemo: View {
             }
             .frame(maxHeight: fills ? .infinity : nil, alignment: .top)
             .background(Color(uiColor: .tertiarySystemFill).opacity(0.5), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+            .demoControlSize()
         }
         .onboardingCard(padding: 12)
         .frame(maxHeight: fills ? .infinity : nil)
@@ -343,7 +349,8 @@ struct DemoToolbar: View {
         }
         .padding(6)
         .background(Color(uiColor: .tertiarySystemFill).opacity(0.5), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
-        .animation(.easeInOut(duration: 0.2), value: address)
+        .waffleAnimation(.easeInOut(duration: 0.2), value: address)
+        .demoControlSize()
         .accessibilityHidden(true)
     }
 
@@ -429,6 +436,7 @@ struct LayoutsDemo: View {
             .buttonStyle(.bordered)
             .tint(Color.waffleSecondary)
             .controlSize(.large)
+            .demoControlSize()
 
             if let first = saved.first {
                 HStack {
@@ -439,18 +447,19 @@ struct LayoutsDemo: View {
                 }
                 .padding(10)
                 .background(Color(uiColor: .tertiarySystemFill).opacity(0.5), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
-                .transition(.opacity.combined(with: .scale(scale: 0.95)))
+                .demoControlSize()
+                .waffleTransition(.opacity.combined(with: .scale(scale: 0.95)))
             }
             if tappedSecond {
                 Text("One saved layout is free. Syrup keeps as many as you like.")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
-                    .transition(.opacity)
+                    .waffleTransition(.opacity)
             }
         }
-        .animation(.spring(response: 0.4, dampingFraction: 0.85), value: saved)
-        .animation(.easeInOut(duration: 0.2), value: tappedSecond)
+        .waffleAnimation(.spring(response: 0.4, dampingFraction: 0.85), fade: true, value: saved)
+        .waffleAnimation(.easeInOut(duration: 0.2), fade: true, value: tappedSecond)
         .onboardingCard(padding: 12)
         .frame(maxHeight: fills ? .infinity : nil)
     }
@@ -464,15 +473,17 @@ struct UnfoldDemo: View {
     @State private var pose = Pose.unfolded
     @State private var selected = 0
     @Environment(\.demoFills) private var fills
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         VStack(spacing: 12) {
-            Picker("Pose", selection: $pose.animation(.spring(response: 0.4, dampingFraction: 0.85))) {
+            Picker("Pose", selection: $pose.animation(WaffleMotion.animation(.spring(response: 0.4, dampingFraction: 0.85), reduceMotion: reduceMotion, fade: true))) {
                 Text("Unfolded").tag(Pose.unfolded)
                 Text("Desk Mode").tag(Pose.desk)
                 Text("Closed").tag(Pose.closed)
             }
             .pickerStyle(.segmented)
+            .demoControlSize()
 
             Group {
                 switch pose {
