@@ -134,6 +134,10 @@ public struct PhoneMainView: View {
             // only occupy the top of the trailing corner: the panes run to the top edge, and only
             // a pane in the trailing column starts below the status.
             let statusInStrip = (toolbar || isDesk) && inset.top >= 40
+            // Open in portrait, or half-folded like a laptop without Syrup, the status items run
+            // sideways and are wider than the strip, so they cover the top-trailing pane's corner.
+            let statusWiderThanStrip = toolbar && statusInStrip && mode == .inner
+                && (screenSize.width < screenSize.height || laptopPose)
             let stripWidth = max(inset.trailing, PhoneScreenLayout.toolbarStripWidth)
             let layout = PhoneScreenLayout.compute(
                 size: screenSize,
@@ -157,10 +161,11 @@ public struct PhoneMainView: View {
                     leadingDisplayCorners: toolbar ? Self.paneCorners(mode: mode) : (isDesk ? (Self.paneCorners(mode: mode).top, 14) : nil),
                     // Only a pane that reaches the trailing screen edge (Desk Mode's upright half) sits
                     // under the status items; with the toolbar strip the panes stop short of them.
-                    trailingTopInset: (statusInStrip && !toolbar) ? inset.top : 0,
+                    trailingTopInset: ((statusInStrip && !toolbar) || statusWiderThanStrip) ? inset.top : 0,
                     onAddPane: { session.addPane(mode: mode, isFoldable: Self.isFoldableDevice) }
                 )
                 .environment(\.duoPanelDense, mode == .inner)
+                .environment(\.addressControlInTrailingStrip, toolbar)
                 .frame(width: layout.workspace.width, height: layout.workspace.height)
                 .offset(x: layout.workspace.minX - origin.x, y: layout.workspace.minY - origin.y)
 
@@ -249,7 +254,7 @@ public struct PhoneMainView: View {
         .onAppear {
             grid.contentBlocking.start()
             if !grid.restoreFromSnapshotIfAvailable() {
-                grid.makeInitialItem()
+                session.makeInitialPhonePanes()
             }
             session.adaptWorkspaceToEntitlement()
             sidebarModel.load()
@@ -507,10 +512,14 @@ public struct PhoneMainView: View {
     /// Add Pane stay reachable: the switcher button here, Add Pane and Go to Pane in •••.
     private func trailingToolbar(topClearance: CGFloat) -> some View {
         let showsMaximize = PaneFocus.offersMaximize(count: grid.paneCount, mode: mode, isDeskMode: inDeskMode)
-        return VStack(spacing: 10) {
+        // Folded and turned sideways the strip is short: the address control becomes a round
+        // icon button (its accessibility label keeps the page), spacing tightens and less room
+        // is kept for the status items, so every control, the ••• menu included, is on screen.
+        let compactHeight = verticalSizeClass == .compact
+        return VStack(spacing: compactHeight ? 8 : 10) {
             circleButton("Back", systemImage: "chevron.backward") { grid.selectedCell?.goBack() }
                 .opacity(grid.selectedCell?.canGoBack == true ? 1 : 0.45)
-            verticalAddressBar
+            if compactHeight { compactAddressButton } else { verticalAddressBar }
             if showsSwitcher { paneSwitcher }
             if showsMaximize {
                 circleButton(
@@ -524,8 +533,27 @@ public struct PhoneMainView: View {
             menuButton
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .padding(.top, topClearance)
+        .padding(.top, compactHeight ? min(topClearance, Self.compactToolbarTopClearance) : topClearance)
         .padding(.bottom, Self.bottomBand)
+    }
+
+    /// Strip top clearance in compact height (folded, landscape): the bare clock ends near 97 pt.
+    static let compactToolbarTopClearance: CGFloat = 100
+
+    /// The address control as a round icon button, for the short landscape strip.
+    private var compactAddressButton: some View {
+        let address = grid.selectedCell?.address ?? ""
+        let host = address.isEmpty ? "" : bareHost(address)
+        return Button { openAddressCard() } label: {
+            glyph(address.isEmpty ? "magnifyingglass" : "globe")
+        }
+        .buttonStyle(.plain)
+        .glassEffect(.regular.interactive(), in: .circle)
+        .accessibilityLabel(Text(address.isEmpty ? "Address bar" : LocalizedStringKey(address)))
+        .accessibilityHint(Text("Edit the address"))
+        .accessibilityShowsLargeContentViewer {
+            Label(host.isEmpty ? String(localized: "Search or enter a URL") : host, systemImage: address.isEmpty ? "magnifyingglass" : "globe")
+        }
     }
 
     /// The address bar turned 90 degrees: a tall glass capsule, as wide as the round buttons and

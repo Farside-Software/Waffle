@@ -12,6 +12,17 @@ import SwiftUI
 import UIKit
 import WaffleDesignSystem
 
+private struct AddressControlInTrailingStripKey: EnvironmentKey { static let defaultValue = false }
+
+public extension EnvironmentValues {
+    /// True when the address control is a button in the trailing strip (iPhone Duo) rather than
+    /// a bar below the panes, so hints point the right way.
+    var addressControlInTrailingStrip: Bool {
+        get { self[AddressControlInTrailingStripKey.self] }
+        set { self[AddressControlInTrailingStripKey.self] = newValue }
+    }
+}
+
 public struct EmptyCellView: View {
     /// iPhone and Duo call their slots panes and have no sidebar menu.
     private let isPane: Bool
@@ -25,6 +36,7 @@ public struct EmptyCellView: View {
     @State private var showsHint = false
     /// The unfolded Duo's panes are half a display: a bigger mark and type.
     @Environment(\.duoPanelDense) private var dense
+    @Environment(\.addressControlInTrailingStrip) private var inTrailingStrip
 
     public init(isPane: Bool = false, isOnlyPane: Bool = false, onAddPane: (() -> Void)? = nil) {
         self.isPane = isPane
@@ -35,7 +47,9 @@ public struct EmptyCellView: View {
     private var title: LocalizedStringKey { isPane ? "Empty Pane" : "Empty Cell" }
 
     private var hint: LocalizedStringKey {
-        if isPane { isOnlyPane ? "Type an address below to open a page." : "Tap this pane, then type an address below." }
+        // The Duo's address control is a button in the trailing strip, not a bar below the panes.
+        if isPane, inTrailingStrip { isOnlyPane ? "Tap the address button on the right to open a page." : "Tap this pane, then tap the address button on the right." }
+        else if isPane { isOnlyPane ? "Type an address below to open a page." : "Tap this pane, then type an address below." }
         else { "Tap a cell, then use the address bar to open a page." }
     }
 

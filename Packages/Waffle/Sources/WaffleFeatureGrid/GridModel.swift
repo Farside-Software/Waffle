@@ -435,6 +435,16 @@ public extension GridModel {
         selectedCell.flatMap { panes.firstIndex(of: $0) }
     }
 
+    /// A fresh install's phone workspace: `count` empty panes (first selected), so the unfolded
+    /// Duo opens with one pane each side of the fold. A no-op when panes already exist.
+    func makeInitialPanes(count: Int) {
+        guard waffleRows.isEmpty else { return }
+        makeInitialItem()
+        let first = selectedCell
+        for _ in 1..<max(1, min(count, PaneLimits.maxInnerPanes)) { addPane() }
+        select(first)
+    }
+
     /// Appends an empty pane and selects it.
     @discardableResult
     func addPane() -> WaffleCell? {

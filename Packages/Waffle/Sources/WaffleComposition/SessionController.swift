@@ -209,6 +209,12 @@ public final class SessionController {
         grid.adaptToPanes(maxPanes: PaneLimits.entitlementMax(isSyrupEnabled: isSyrupEnabled))
     }
 
+    /// First launch on a phone: two empty panes (the free limit) instead of one, so the
+    /// unfolded Duo shows one each side of the fold. Existing layouts are never touched.
+    public func makeInitialPhonePanes() {
+        grid.makeInitialPanes(count: min(2, PaneLimits.entitlementMax(isSyrupEnabled: isSyrupEnabled)))
+    }
+
     /// Adds a pane, presenting the Syrup paywall for panes three and four.
     /// - Returns: true when a pane was added.
     @discardableResult
