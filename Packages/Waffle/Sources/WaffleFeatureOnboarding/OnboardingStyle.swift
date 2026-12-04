@@ -44,6 +44,8 @@ extension View {
     func onboardingPrimaryButton() -> some View {
         self.buttonStyle(.wafflePrimary)
             .controlSize(.large)
+            // A control: it keeps the real toolbar's capped size while the page's text scales.
+            .dynamicTypeSize(...OnboardingStyle.controlTypeLimit)
     }
 }
 

@@ -55,6 +55,9 @@ public struct AddressEditCard: View {
                 }
                 .buttonStyle(.plain)
                 .glassEffect(.regular.interactive(), in: .capsule)
+                .accessibilityShowsLargeContentViewer {
+                    Text("Cancel")
+                }
 
                 Button(action: onSubmit) {
                     Label("Go", systemImage: "arrow.right")
@@ -67,7 +70,12 @@ public struct AddressEditCard: View {
                 }
                 .buttonStyle(.plain)
                 .glassEffect(.regular.tint(Color.wafflePrimary).interactive(), in: .capsule)
+                .accessibilityShowsLargeContentViewer {
+                    Label("Go", systemImage: "arrow.right")
+                }
             }
+            // Controls keep a fixed size (the studio rule); the heading above scales.
+            .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
         }
         .padding(16)
         .background(.regularMaterial, in: .rect(cornerRadius: 24, style: .continuous))

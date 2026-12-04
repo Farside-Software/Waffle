@@ -84,6 +84,9 @@ struct OnboardingSplash: View {
             .frame(maxWidth: .infinity)
         }
         .onboardingPrimaryButton()
+        .accessibilityShowsLargeContentViewer {
+            Label("Get Started", systemImage: "arrow.right")
+        }
         .keyboardShortcut(.defaultAction)
         .accessibilityIdentifier("continueButton")
     }
@@ -139,6 +142,9 @@ struct OnboardingSplash: View {
                     .frame(maxWidth: .infinity)
                 }
                 .onboardingPrimaryButton()
+                .accessibilityShowsLargeContentViewer {
+                    Label("Get Started", systemImage: "arrow.right")
+                }
                 .keyboardShortcut(.defaultAction)
                 .accessibilityIdentifier("continueButton")
                 .frame(width: min(520, columnWidth(proxy)) - 64)
