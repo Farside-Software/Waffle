@@ -48,7 +48,7 @@ public struct EmptyCellView: View {
 
     private var hint: LocalizedStringKey {
         // The Duo's address control is a button in the trailing strip, not a bar below the panes.
-        if isPane, inTrailingStrip { isOnlyPane ? "Tap the address button on the right to open a page." : "Tap this pane, then tap the address button on the right." }
+        if isPane, inTrailingStrip { isOnlyPane ? "Tap the address bar on the right to open a page." : "Tap this pane, then tap the address bar on the right." }
         else if isPane { isOnlyPane ? "Type an address below to open a page." : "Tap this pane, then type an address below." }
         else { "Tap a cell, then use the address bar to open a page." }
     }

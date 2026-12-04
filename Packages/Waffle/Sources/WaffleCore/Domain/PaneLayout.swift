@@ -208,12 +208,12 @@ nonisolated public struct FoldGutter: Equatable, Sendable {
         }
     }
 
-    /// Where the fold sits when the SDK reports nothing (simulators, flat layouts): the
-    /// middle of the display, perpendicular to its long edge.
     /// Whether the system actually reported a fold (it has a width), as opposed to the
     /// `centered(in:)` stand-in. Only a real fold decides where the default split sits.
     public var isReported: Bool { thickness > 0 }
 
+    /// Where the fold sits when the SDK reports nothing (simulators, flat layouts): the
+    /// middle of the display, perpendicular to its long edge.
     public static func centered(in size: CGSize) -> FoldGutter {
         let horizontal = size.width >= size.height
         return FoldGutter(

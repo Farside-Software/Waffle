@@ -9269,49 +9269,49 @@
       },
       "shouldGenerateSymbol": false
     },
-    "Tap the address button on the right to open a page.": {
+    "Tap the address bar on the right to open a page.": {
       "extractionState": "manual",
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Toca el botón de dirección de la derecha para abrir una página."
+            "value": "Toca la barra de direcciones de la derecha para abrir una página."
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Touche le bouton d’adresse à droite pour ouvrir une page."
+            "value": "Touche la barre d’adresse à droite pour ouvrir une page."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "右側のアドレスボタンをタップしてページを開きます。"
+            "value": "右側のアドレスバーをタップしてページを開きます。"
           }
         }
       },
       "shouldGenerateSymbol": false
     },
-    "Tap this pane, then tap the address button on the right.": {
+    "Tap this pane, then tap the address bar on the right.": {
       "extractionState": "manual",
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Toca este panel y luego el botón de dirección de la derecha."
+            "value": "Toca este panel y luego la barra de direcciones de la derecha."
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Touche ce volet, puis le bouton d’adresse à droite."
+            "value": "Touche ce volet, puis la barre d’adresse à droite."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "このペインをタップし、右側のアドレスボタンをタップします。"
+            "value": "このペインをタップし、右側のアドレスバーをタップします。"
           }
         }
       },
