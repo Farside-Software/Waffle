@@ -69,6 +69,10 @@ public struct EmptyCellView: View {
                     Label("Add a second pane", systemImage: "plus.rectangle.on.rectangle")
                 }
                 .buttonStyle(.wafflePrimary)
+                .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
+                .accessibilityShowsLargeContentViewer {
+                    Label("Add a second pane", systemImage: "plus.rectangle.on.rectangle")
+                }
                 .padding(.top, 4)
             }
         }

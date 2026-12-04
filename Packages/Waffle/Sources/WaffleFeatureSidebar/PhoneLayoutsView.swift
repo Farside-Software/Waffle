@@ -36,6 +36,11 @@ struct PhoneLayoutsView: View {
 
     @Environment(\.duoPanelDense) private var dense
     @Environment(\.dynamicTypeSize) private var typeSize
+    /// The room under the list for the floating search field: its height plus the gap the system
+    /// leaves below it, tracking the reader's text size like the field itself.
+    @ScaledMetric(relativeTo: .body) private var textScale: CGFloat = 1
+    /// The folded Duo keeps its 64 points; the unfolded panel's roomier field needs 96.
+    private var searchFieldClearance: CGFloat { (dense ? 96 : 64) * (typeSize.isAccessibilitySize ? textScale : 1) }
     /// Row text is reading text: at accessibility sizes it wraps instead of truncating.
     private var singleLine: Int? { typeSize.isAccessibilitySize ? nil : 1 }
 
@@ -88,8 +93,9 @@ struct PhoneLayoutsView: View {
             }
         }
         // The floating search field sits over the bottom of the list: leave room so the last
-        // row can scroll clear of it.
-        .contentMargins(.bottom, dense ? 72 : 64, for: .scrollContent)
+        // row (or the Get Syrup button) can scroll clear of it. The system field grows with the
+        // text size, so the clearance does too.
+        .contentMargins(.bottom, searchFieldClearance, for: .scrollContent)
     }
 
     // MARK: - Headers

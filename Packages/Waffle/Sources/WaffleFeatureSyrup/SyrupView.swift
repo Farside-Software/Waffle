@@ -48,18 +48,14 @@ public struct SyrupView: View {
         // The close button and the price and buy buttons are pinned; only the pitch scrolls, so
         // Buy and Restore stay reachable in a short window.
         VStack(spacing: 0) {
-            HStack {
-                Spacer()
-                Button {
-                    onClose?()
-                } label: {
-                    Image(systemName: "xmark.circle.fill")
-                        .font(.title2)
-                        .frame(width: 44, height: 44)
-                        .contentShape(Rectangle())
+            // At accessibility sizes the close button keeps its own row. Otherwise it floats over the
+            // pitch's top corner (the title is centred, far from it) so the row's 44 points go to the
+            // pitch: on the folded Duo that is what keeps the footer line above the buy area.
+            if typeSize.isAccessibilitySize {
+                HStack {
+                    Spacer()
+                    phoneCloseButton
                 }
-                .buttonStyle(.plain)
-                .accessibilityLabel(Text("Close"))
             }
 
             ScrollView {
@@ -177,18 +173,14 @@ public struct SyrupView: View {
     /// so Buy and Restore are always reachable however short the display or large the text.
     private func phoneBody(_ pitch: SyrupPitch) -> some View {
         VStack(spacing: 0) {
-            HStack {
-                Spacer()
-                Button {
-                    onClose?()
-                } label: {
-                    Image(systemName: "xmark.circle.fill")
-                        .font(.title2)
-                        .frame(width: 44, height: 44)
-                        .contentShape(Rectangle())
+            // At accessibility sizes the close button keeps its own row. Otherwise it floats over the
+            // pitch's top corner (the title is centred, far from it) so the row's 44 points go to the
+            // pitch: on the folded Duo that is what keeps the footer line above the buy area.
+            if typeSize.isAccessibilitySize {
+                HStack {
+                    Spacer()
+                    phoneCloseButton
                 }
-                .buttonStyle(.plain)
-                .accessibilityLabel(Text("Close"))
             }
 
             // On a tall screen the pitch would sit at the top with a dead band above the pinned
@@ -228,6 +220,7 @@ public struct SyrupView: View {
                             .font(dense ? .subheadline : .footnote)
                             .foregroundStyle(.secondary)
                             .multilineTextAlignment(.center)
+                            .fixedSize(horizontal: false, vertical: true)
 
                         if typeSize.isAccessibilitySize {
                             phoneBuyArea.padding(.top, 16)
@@ -246,8 +239,28 @@ public struct SyrupView: View {
                 phoneBuyArea.padding(.top, 10)
             }
         }
+        .overlay(alignment: .topTrailing) {
+            if !typeSize.isAccessibilitySize { phoneCloseButton }
+        }
         .padding(.horizontal)
         .padding(.bottom)
+    }
+
+    private var phoneCloseButton: some View {
+        Button {
+            onClose?()
+        } label: {
+            Image(systemName: "xmark.circle.fill")
+                .font(.title2)
+                .frame(width: 44, height: 44)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
+        .accessibilityLabel(Text("Close"))
+        .accessibilityShowsLargeContentViewer {
+            Label("Close", systemImage: "xmark.circle.fill")
+        }
     }
 
     /// The price, any error and the buy buttons. They scale with the reader's text size like the rest
@@ -291,6 +304,7 @@ public struct SyrupView: View {
             VStack(alignment: .leading, spacing: dense ? 14 : 12) {
                 ForEach(pitch.features, id: \.self) { feature in
                     phoneLabel(feature, device: pitch.device)
+                        .fixedSize(horizontal: false, vertical: true)
                         .fontWeight(feature == pitch.leadFeature ? .semibold : .regular)
                 }
             }

@@ -135,6 +135,9 @@ public struct OnboardingView: View {
             .frame(maxWidth: .infinity)
         }
         .onboardingPrimaryButton()
+        .accessibilityShowsLargeContentViewer {
+            Label(LocalizedStringKey(isLast ? "Get Started" : "Continue"), systemImage: "arrow.right")
+        }
         .keyboardShortcut(.defaultAction)
         .accessibilityIdentifier("continueButton")
         .frame(maxWidth: inColumn ? 460 : OnboardingStyle.readableWidth)
