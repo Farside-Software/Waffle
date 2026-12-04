@@ -48,14 +48,9 @@ public struct SyrupView: View {
         // The close button and the price and buy buttons are pinned; only the pitch scrolls, so
         // Buy and Restore stay reachable in a short window.
         VStack(spacing: 0) {
-            // At accessibility sizes the close button keeps its own row. Otherwise it floats over the
-            // pitch's top corner (the title is centred, far from it) so the row's 44 points go to the
-            // pitch: on the folded Duo that is what keeps the footer line above the buy area.
-            if typeSize.isAccessibilitySize {
-                HStack {
-                    Spacer()
-                    phoneCloseButton
-                }
+            HStack {
+                Spacer()
+                closeButton
             }
 
             ScrollView {
@@ -179,7 +174,7 @@ public struct SyrupView: View {
             if typeSize.isAccessibilitySize {
                 HStack {
                     Spacer()
-                    phoneCloseButton
+                    closeButton
                 }
             }
 
@@ -240,13 +235,13 @@ public struct SyrupView: View {
             }
         }
         .overlay(alignment: .topTrailing) {
-            if !typeSize.isAccessibilitySize { phoneCloseButton }
+            if !typeSize.isAccessibilitySize { closeButton }
         }
         .padding(.horizontal)
         .padding(.bottom)
     }
 
-    private var phoneCloseButton: some View {
+    private var closeButton: some View {
         Button {
             onClose?()
         } label: {
