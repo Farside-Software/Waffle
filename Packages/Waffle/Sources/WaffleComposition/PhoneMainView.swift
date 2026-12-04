@@ -158,10 +158,12 @@ public struct PhoneMainView: View {
                     primaryIsHorizontal: layout.primaryIsHorizontal,
                     fold: layout.fold,
                     focusedPaneID: focusedPaneID,
-                    leadingDisplayCorners: toolbar ? Self.paneCorners(mode: mode) : (isDesk ? (Self.paneCorners(mode: mode).top, 14) : nil),
-                    // Only a pane that reaches the trailing screen edge (Desk Mode's upright half) sits
-                    // under the status items; with the toolbar strip the panes stop short of them.
-                    trailingTopInset: ((statusInStrip && !toolbar) || statusWiderThanStrip) ? inset.top : 0,
+                    // Desk Mode's upright half starts below the status band, clear of the display's
+                    // rounded top corners, so its leading pane keeps ordinary corners.
+                    leadingDisplayCorners: toolbar ? Self.paneCorners(mode: mode) : (isDesk ? (14, 14) : nil),
+                    // With the toolbar strip, only a top-trailing pane under sideways status items
+                    // starts below them; Desk Mode moves its whole top row down instead.
+                    trailingTopInset: statusWiderThanStrip ? inset.top : 0,
                     onAddPane: { session.addPane(mode: mode, isFoldable: Self.isFoldableDevice) }
                 )
                 .environment(\.duoPanelDense, mode == .inner)

@@ -359,6 +359,14 @@ struct PhoneScreenLayoutTests {
         #expect(layout.fold == nil, "panes sit wholly on the upright half")
     }
 
+    @Test func deskModeTopRowStartsBelowTheStatusBand() {
+        let fold = FoldGutter(primaryIsHorizontal: false, position: 500, thickness: 16, isActive: true)
+        let status: (top: CGFloat, leading: CGFloat, bottom: CGFloat, trailing: CGFloat) = (54, 0, 20, 0)
+        let layout = PhoneScreenLayout.compute(size: CGSize(width: 1000, height: 1000), safe: status, fold: fold, mode: .inner, deskMode: true, ignoreTopSafeArea: true)
+        #expect(layout.workspace.minY == 54, "the whole upright row starts below the status")
+        #expect(layout.workspace.minX == 0 && layout.workspace.maxX == 1000, "and still runs edge to edge")
+    }
+
     @Test func deskModeNeedsAHorizontalFold() {
         let vertical = FoldGutter(primaryIsHorizontal: true, position: 500, thickness: 16, isActive: true)
         let layout = PhoneScreenLayout.compute(size: CGSize(width: 1000, height: 750), safe: safe, fold: vertical, mode: .inner, deskMode: true)
