@@ -172,7 +172,11 @@ public struct PaneWorkspaceView: View {
 
     private func nudge(_ divider: PaneDivider, by delta: Double) {
         guard !divider.isLocked else { return }
-        setRatio(currentRatio(divider.kind) + delta, for: divider.kind)
+        var current = currentRatio(divider.kind)
+        if divider.kind == .primary {
+            current = PaneFrameCalculator.effectivePrimaryRatio(current, total: divider.trackLength, primaryIsHorizontal: divider.movesHorizontally, fold: fold)
+        }
+        setRatio(current + delta, for: divider.kind)
     }
 }
 

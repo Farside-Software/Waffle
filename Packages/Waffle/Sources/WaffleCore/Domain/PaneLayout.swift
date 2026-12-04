@@ -210,6 +210,10 @@ nonisolated public struct FoldGutter: Equatable, Sendable {
 
     /// Where the fold sits when the SDK reports nothing (simulators, flat layouts): the
     /// middle of the display, perpendicular to its long edge.
+    /// Whether the system actually reported a fold (it has a width), as opposed to the
+    /// `centered(in:)` stand-in. Only a real fold decides where the default split sits.
+    public var isReported: Bool { thickness > 0 }
+
     public static func centered(in size: CGSize) -> FoldGutter {
         let horizontal = size.width >= size.height
         return FoldGutter(
@@ -279,13 +283,14 @@ nonisolated public enum PaneFrameCalculator {
         let total = primaryIsHorizontal ? size.width : size.height
         let lockedToFold = (fold?.isActive ?? false) && fold?.primaryIsHorizontal == primaryIsHorizontal
         let seamThickness = lockedToFold ? max(spacing, fold?.thickness ?? 0) : spacing
+        let primaryRatio = effectivePrimaryRatio(ratios.primary, total: total, primaryIsHorizontal: primaryIsHorizontal, fold: fold, spacing: spacing)
 
         // Primary split: where group A ends and group B begins.
         let aLength: CGFloat
         if lockedToFold, let fold {
             aLength = min(max(fold.position - seamThickness / 2, 0), max(total - seamThickness, 0))
         } else {
-            aLength = max((total - seamThickness) * CGFloat(ratios.primary), 0)
+            aLength = max((total - seamThickness) * CGFloat(primaryRatio), 0)
         }
         let bLength = max(total - seamThickness - aLength, 0)
 
@@ -355,6 +360,24 @@ nonisolated public enum PaneFrameCalculator {
         return PaneFrames(panes: panes, dividers: dividers)
     }
 
+    /// The primary ratio that puts the seam's centre on the fold, clamped; nil when there is
+    /// no reported fold across this axis. Used for the default and "even out" split, so the
+    /// open, flat Duo does not split a page beside the crease.
+    public static func foldCentredRatio(total: CGFloat, primaryIsHorizontal: Bool, fold: FoldGutter?, spacing: CGFloat = defaultSpacing) -> Double? {
+        guard let fold, fold.isReported, fold.primaryIsHorizontal == primaryIsHorizontal, total > spacing else { return nil }
+        return PaneRatios.clamp(Double((fold.position - spacing / 2) / (total - spacing)))
+    }
+
+    /// The ratio actually used for the primary split. The stored even split (0.5, which is
+    /// also what "reset" writes) means "the default": it sits on the fold when there is one.
+    /// Any other stored ratio is the user's own and is left alone.
+    public static func effectivePrimaryRatio(_ stored: Double, total: CGFloat, primaryIsHorizontal: Bool, fold: FoldGutter?, spacing: CGFloat = defaultSpacing) -> Double {
+        guard stored == PaneRatios.default.primary,
+              let centred = foldCentredRatio(total: total, primaryIsHorizontal: primaryIsHorizontal, fold: fold, spacing: spacing)
+        else { return stored }
+        return centred
+    }
+
     /// Converts a divider position (along its drag axis) into a clamped ratio.
     public static func ratio(forDividerAt position: CGFloat, divider: PaneDivider, spacing: CGFloat = defaultSpacing) -> Double {
         let usable = max(divider.trackLength - divider.seam.thickness(along: divider.movesHorizontally), 1)
@@ -366,7 +389,12 @@ nonisolated public enum PaneFrameCalculator {
     public static func snappedPrimaryRatio(_ ratio: Double, total: CGFloat, fold: FoldGutter?, snap: CGFloat = snapDistance) -> Double {
         guard total > 0 else { return ratio }
         var targets: [Double] = [0.5]
-        if let fold { targets.append(Double(fold.position / total)) }
+        if let fold {
+            // A reported fold replaces the even split: 0.5 is the stored "default", which
+            // would otherwise jump back to the fold after the drag ends.
+            if fold.isReported { targets = [] }
+            targets.append(Double(fold.position / total))
+        }
         for target in targets where abs(CGFloat(ratio - target) * total) <= snap {
             return PaneRatios.clamp(target)
         }

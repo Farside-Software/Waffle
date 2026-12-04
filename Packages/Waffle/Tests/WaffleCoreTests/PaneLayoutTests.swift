@@ -218,6 +218,46 @@ struct PaneLayoutTests {
         #expect(PaneFrameCalculator.snappedPrimaryRatio(0.7, total: 1000, fold: fold) == 0.7)
     }
 
+    // MARK: - Default split on the fold
+
+    @Test func defaultSplitSitsOnAnInactiveFold() {
+        // Flat Duo workspace: 869 wide, the crease centred at 475 (not at the middle, 434.5).
+        let fold = FoldGutter(primaryIsHorizontal: true, position: 475, thickness: 16, isActive: false)
+        for count in [2, 4] {
+            let frames = PaneFrameCalculator.frames(count: count, ratios: .default, size: CGSize(width: 869, height: 700), primaryIsHorizontal: true, fold: fold)
+            #expect(abs(frames.dividers[0].seam.midX - 475) < 0.5)
+            #expect(!frames.dividers[0].isLocked)
+        }
+    }
+
+    @Test func draggedRatioIsLeftAloneOnAFold() {
+        let fold = FoldGutter(primaryIsHorizontal: true, position: 475, thickness: 16, isActive: false)
+        let frames = PaneFrameCalculator.frames(count: 2, ratios: PaneRatios(primary: 0.3), size: CGSize(width: 869, height: 700), primaryIsHorizontal: true, fold: fold)
+        #expect(abs(frames.panes[0].width - (869 - 4) * 0.3) < 0.5)
+    }
+
+    @Test func noReportedFoldKeepsTheEvenSplit() {
+        let centred = FoldGutter.centered(in: CGSize(width: 951, height: 700))
+        let size = CGSize(width: 869, height: 700)
+        let with = PaneFrameCalculator.frames(count: 2, ratios: .default, size: size, primaryIsHorizontal: true, fold: centred)
+        let without = PaneFrameCalculator.frames(count: 2, ratios: .default, size: size, primaryIsHorizontal: true)
+        #expect(with == without)
+        #expect(abs(without.dividers[0].seam.midX - 434.5) < 0.5)
+    }
+
+    @Test func foldAcrossTheOtherAxisDoesNotMoveTheSplit() {
+        let horizontalFold = FoldGutter(primaryIsHorizontal: false, position: 300, thickness: 16, isActive: false)
+        #expect(PaneFrameCalculator.foldCentredRatio(total: 869, primaryIsHorizontal: true, fold: horizontalFold) == nil)
+    }
+
+    @Test func dragSnapTargetsTheFoldNotTheEvenSplitWhenThereIsAFold() {
+        let fold = FoldGutter(primaryIsHorizontal: true, position: 475, thickness: 16, isActive: false)
+        // Dragged just off the middle: it must not snap to the stored default (0.5).
+        #expect(PaneFrameCalculator.snappedPrimaryRatio(0.51, total: 869, fold: fold) == 0.51)
+        let nearFold = Double(475.0 / 869.0)
+        #expect(PaneFrameCalculator.snappedPrimaryRatio(nearFold + 0.005, total: 869, fold: fold) == nearFold)
+    }
+
     // MARK: - Fold geometry
 
     @Test func tallRegionIsAVerticalFold() {
