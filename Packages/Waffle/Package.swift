@@ -88,6 +88,11 @@ let package = Package(
             swiftSettings: [.defaultIsolation(MainActor.self)]
         ),
         .testTarget(
+            name: "WaffleServicesTests",
+            dependencies: ["WaffleServices"],
+            swiftSettings: [.defaultIsolation(MainActor.self)]
+        ),
+        .testTarget(
             name: "WaffleDataTests",
             dependencies: ["WaffleData"],
             swiftSettings: [.defaultIsolation(MainActor.self)]

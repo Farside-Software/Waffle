@@ -10,6 +10,7 @@
 import SwiftUI
 import WaffleCore
 import WaffleDesignSystem
+import WaffleServices
 
 public struct SettingsView: View {
     @Environment(\.dynamicTypeSize) var dynamicTypeSize
@@ -25,7 +26,7 @@ public struct SettingsView: View {
     /// and a Restore Purchases row. The iPad keeps its wording.
     let usesPaneWording: Bool
     /// Phone only: restores purchases, returning whether Syrup is now owned.
-    let restorePurchases: (() async -> Bool)?
+    let restorePurchases: (() async -> RestoreResult)?
 
     @AppStorage("searchProvider") var searchProviderRawValue: String = SearchProvider.google.rawValue
     @State var showDeleteBookmarksConfirm = false
@@ -43,7 +44,7 @@ public struct SettingsView: View {
         requestSyrup: @escaping () -> Void,
         openInApp: @escaping (String) -> Void,
         usesPaneWording: Bool = false,
-        restorePurchases: (() async -> Bool)? = nil,
+        restorePurchases: (() async -> RestoreResult)? = nil,
         contentBlocking: ContentBlockingSettingsBinding
     ) {
         var initialPage: SettingsPage?
