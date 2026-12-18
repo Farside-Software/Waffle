@@ -339,7 +339,8 @@
             "value": "プリセットは、ページを並べたグリッド全体をワンタップで呼び出せるものです。"
           }
         }
-      }
+      },
+      "shouldGenerateSymbol": false
     },
     "A preset saves your whole grid — size and every page in it": {
       "extractionState": "manual",
@@ -437,29 +438,6 @@
       },
       "shouldGenerateSymbol": false
     },
-    "Add a row or a column and every page makes room. Try it below.": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Añade una fila o una columna y cada página se hace sitio. Pruébalo abajo."
-          }
-        },
-        "fr-CA": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ajoute une rangée ou une colonne et chaque page se fait de la place. Essaie ci-dessous."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "行や列を追加すると、すべてのページが場所を空けます。下で試してみましょう。"
-          }
-        }
-      }
-    },
     "Add Column": {
       "extractionState": "manual",
       "localizations": {
@@ -507,29 +485,6 @@
         }
       },
       "shouldGenerateSymbol": false
-    },
-    "Add one": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Añadir uno"
-          }
-        },
-        "fr-CA": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "En ajouter un"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "1つ増やす"
-          }
-        }
-      }
     },
     "Add Pane": {
       "extractionState": "manual",
@@ -579,6 +534,30 @@
       },
       "shouldGenerateSymbol": false
     },
+    "Add a row or a column and every page makes room. Try it below.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añade una fila o una columna y cada página se hace sitio. Pruébalo abajo."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajoute une rangée ou une colonne et chaque page se fait de la place. Essaie ci-dessous."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "行や列を追加すると、すべてのページが場所を空けます。下で試してみましょう。"
+          }
+        }
+      },
+      "shouldGenerateSymbol": false
+    },
     "Add a second pane": {
       "extractionState": "manual",
       "localizations": {
@@ -622,6 +601,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "Syrup で 3 つ目のペインを追加"
+          }
+        }
+      },
+      "shouldGenerateSymbol": false
+    },
+    "Add one": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añadir uno"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En ajouter un"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1つ増やす"
           }
         }
       },
@@ -694,6 +697,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "サンプルデータを追加しました"
+          }
+        }
+      },
+      "shouldGenerateSymbol": false
+    },
+    "Address": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dirección"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adresse"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アドレス"
           }
         }
       },
@@ -864,7 +891,8 @@
             "value": "Webアドレス以外は検索として扱われます。"
           }
         }
-      }
+      },
+      "shouldGenerateSymbol": false
     },
     "Applies to every cell. Override it for a single cell or site from the cell's context menu. Sites listed here are never blocked.": {
       "extractionState": "manual",
@@ -1055,7 +1083,8 @@
             "value": "2つのペインに戻ります。残りはそのまま待っています。"
           }
         }
-      }
+      },
+      "shouldGenerateSymbol": false
     },
     "Back, forward, and reload act on the selected cell": {
       "extractionState": "manual",
@@ -1288,7 +1317,8 @@
             "value": "ブックマークとプリセットはサイドバーにあり、iCloudで同期されます。"
           }
         }
-      }
+      },
+      "shouldGenerateSymbol": false
     },
     "Browse pages side by side and save your layouts with Waffle.": {
       "extractionState": "manual",
@@ -1383,7 +1413,8 @@
             "value": "タブではなく、グリッドでWebを見よう。"
           }
         }
-      }
+      },
+      "shouldGenerateSymbol": false
     },
     "Browsing": {
       "extractionState": "manual",
@@ -1428,6 +1459,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "Syrupを購入"
+          }
+        }
+      },
+      "shouldGenerateSymbol": false
+    },
+    "Can't Open This Page": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se puede abrir esta página"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible d’ouvrir cette page"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このページを開けません"
           }
         }
       },
@@ -1478,7 +1533,32 @@
             "value": "しずくマークのセルはSyrup用です。グリッドを大きくすると使えるようになります。"
           }
         }
-      }
+      },
+      "shouldGenerateSymbol": false
+    },
+    "Check your connection and the address, then try again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Revisa tu conexión y la dirección, e inténtalo de nuevo."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérifiez votre connexion et l’adresse, puis réessayez."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "接続とアドレスを確認して、もう一度お試しください。"
+          }
+        }
+      },
+      "shouldGenerateSymbol": false
     },
     "Chosen for swapping. Tap another cell to swap.": {
       "extractionState": "manual",
@@ -1645,7 +1725,8 @@
             "value": "閉じた状態"
           }
         }
-      }
+      },
+      "shouldGenerateSymbol": false
     },
     "Closes this extra window": {
       "extractionState": "manual",
@@ -1672,6 +1753,7 @@
       "shouldGenerateSymbol": false
     },
     "Columns": {
+      "extractionState": "manual",
       "localizations": {
         "es": {
           "stringUnit": {
@@ -1691,7 +1773,8 @@
             "value": "列"
           }
         }
-      }
+      },
+      "shouldGenerateSymbol": false
     },
     "Command-L jumps to the address bar.": {
       "extractionState": "manual",
@@ -1714,7 +1797,8 @@
             "value": "Command-Lでアドレスバーに移動します。"
           }
         }
-      }
+      },
+      "shouldGenerateSymbol": false
     },
     "Company": {
       "extractionState": "manual",
@@ -1785,7 +1869,8 @@
             "value": "続ける"
           }
         }
-      }
+      },
+      "shouldGenerateSymbol": false
     },
     "Copy To Selected Cell": {
       "extractionState": "manual",
@@ -1883,6 +1968,30 @@
       },
       "shouldGenerateSymbol": false
     },
+    "Create and update Presets": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crea y actualiza preajustes"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Créez et mettez à jour des préréglages"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "プリセットを作成・更新"
+          }
+        }
+      },
+      "shouldGenerateSymbol": false
+    },
     "Credits": {
       "extractionState": "manual",
       "localizations": {
@@ -1904,7 +2013,8 @@
             "value": "クレジット"
           }
         }
-      }
+      },
+      "shouldGenerateSymbol": false
     },
     "Data": {
       "extractionState": "manual",
@@ -2455,7 +2565,8 @@
             "value": "セルをドラッグして並べ替えられます。"
           }
         }
-      }
+      },
+      "shouldGenerateSymbol": false
     },
     "Drag the divider between the panes to give one page more room. Try it here.": {
       "extractionState": "manual",
@@ -2502,7 +2613,8 @@
             "value": "仕切りをドラッグして、ページの広さを変えられます。下で試してみましょう。"
           }
         }
-      }
+      },
+      "shouldGenerateSymbol": false
     },
     "Drag to reorder, or tap to choose for swapping": {
       "extractionState": "manual",
@@ -2547,6 +2659,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "編集"
+          }
+        }
+      },
+      "shouldGenerateSymbol": false
+    },
+    "Edit the address": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edita la dirección"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modifier l'adresse"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アドレスを編集"
           }
         }
       },
@@ -3005,7 +3141,8 @@
             "value": "1つのページに集中し、あとで両方に戻せます。"
           }
         }
-      }
+      },
+      "shouldGenerateSymbol": false
     },
     "Fold it shut": {
       "extractionState": "manual",
@@ -3028,7 +3165,32 @@
             "value": "閉じる"
           }
         }
-      }
+      },
+      "shouldGenerateSymbol": false
+    },
+    "Fold your iPhone Duo shut to stack the panes one above the other": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cierra tu iPhone Duo para apilar los paneles uno encima del otro"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Refermez votre iPhone Duo pour empiler les volets l’un au-dessus de l’autre"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone Duoを閉じると、ペインが上下に並びます"
+          }
+        }
+      },
+      "shouldGenerateSymbol": false
     },
     "Folded shut, a button on the bar such as “1 of 3” switches between the panes you have open": {
       "extractionState": "manual",
@@ -3153,7 +3315,8 @@
             "value": "%lld×%lldまで無料"
           }
         }
-      }
+      },
+      "shouldGenerateSymbol": false
     },
     "Free: two panes, one saved layout, auto-refresh and content blocking. A one-time Syrup purchase adds more.": {
       "extractionState": "manual",
@@ -3200,7 +3363,8 @@
             "value": "無料：2つのペイン、保存できるレイアウト1件、自動更新、コンテンツブロック。Syrupを一度購入すると、残りの機能も使えます。"
           }
         }
-      }
+      },
+      "shouldGenerateSymbol": false
     },
     "From the ••• menu, in Layouts & Bookmarks.": {
       "extractionState": "manual",
@@ -3223,7 +3387,8 @@
             "value": "••• メニューの「レイアウトとブックマーク」から行います。"
           }
         }
-      }
+      },
+      "shouldGenerateSymbol": false
     },
     "Fullscreen": {
       "extractionState": "manual",
@@ -3390,7 +3555,32 @@
             "value": "セルを独立したウインドウや画面全体で表示できます。"
           }
         }
-      }
+      },
+      "shouldGenerateSymbol": false
+    },
+    "Go": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ir"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aller"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "移動"
+          }
+        }
+      },
+      "shouldGenerateSymbol": false
     },
     "Go to Pane": {
       "extractionState": "manual",
@@ -3607,6 +3797,30 @@
       },
       "shouldGenerateSymbol": false
     },
+    "Grids up to %lld×%lld (free is %lld×%lld)": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuadrículas de hasta %lld×%lld (gratis: %lld×%lld)"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grilles jusqu'à %lld×%lld (gratuit : %lld×%lld)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最大%lld×%lldのグリッド（無料は%lld×%lld）"
+          }
+        }
+      },
+      "shouldGenerateSymbol": false
+    },
     "Grow your waffle up to %lld×%lld cells": {
       "extractionState": "manual",
       "localizations": {
@@ -3658,7 +3872,8 @@
             "value": "ワッフルを最大%lld×%lldセルまで広げられます。"
           }
         }
-      }
+      },
+      "shouldGenerateSymbol": false
     },
     "Half-fold it: pages on top, controls below.": {
       "extractionState": "manual",
@@ -3681,7 +3896,8 @@
             "value": "半分に折ると、上にページ、下にコントロールが表示されます。"
           }
         }
-      }
+      },
+      "shouldGenerateSymbol": false
     },
     "Half-fold your iPhone Duo for pages on top and controls below": {
       "extractionState": "manual",
@@ -3776,7 +3992,8 @@
             "value": "ヘルプとフィードバック"
           }
         }
-      }
+      },
+      "shouldGenerateSymbol": false
     },
     "Hide Desk Mode Offer": {
       "extractionState": "manual",
@@ -3823,7 +4040,8 @@
             "value": "ペインの追加、レイアウトとブックマーク、設定を開けます。"
           }
         }
-      }
+      },
+      "shouldGenerateSymbol": false
     },
     "Keep the pages you open together and bring them back in one tap.": {
       "extractionState": "manual",
@@ -3846,7 +4064,8 @@
             "value": "一緒に開くページをまとめて保存し、ワンタップで呼び出せます。"
           }
         }
-      }
+      },
+      "shouldGenerateSymbol": false
     },
     "Keyboard shortcuts": {
       "extractionState": "manual",
@@ -3869,7 +4088,8 @@
             "value": "キーボードショートカット"
           }
         }
-      }
+      },
+      "shouldGenerateSymbol": false
     },
     "Larger Grids": {
       "extractionState": "manual",
@@ -3916,7 +4136,8 @@
             "value": "大きなグリッド"
           }
         }
-      }
+      },
+      "shouldGenerateSymbol": false
     },
     "Larger grids come with Syrup.": {
       "extractionState": "manual",
@@ -3939,7 +4160,8 @@
             "value": "大きなグリッドはSyrupで使えます。"
           }
         }
-      }
+      },
+      "shouldGenerateSymbol": false
     },
     "Layout %@": {
       "extractionState": "manual",
@@ -4134,29 +4356,6 @@
       },
       "shouldGenerateSymbol": false
     },
-    "Maximize a pane": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Maximiza un panel"
-          }
-        },
-        "fr-CA": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Agrandis un volet"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ペインを最大化"
-          }
-        }
-      }
-    },
     "Maximize Pane": {
       "extractionState": "manual",
       "localizations": {
@@ -4170,6 +4369,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "Agrandir le volet"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ペインを最大化"
+          }
+        }
+      },
+      "shouldGenerateSymbol": false
+    },
+    "Maximize a pane": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maximiza un panel"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agrandis un volet"
           }
         },
         "ja": {
@@ -4274,7 +4497,8 @@
             "value": "朝のニュース"
           }
         }
-      }
+      },
+      "shouldGenerateSymbol": false
     },
     "Moves the selected cell into its own window": {
       "extractionState": "manual",
@@ -4418,7 +4642,8 @@
             "value": "ブロックしないサイト"
           }
         }
-      }
+      },
+      "shouldGenerateSymbol": false
     },
     "New": {
       "extractionState": "manual",
@@ -4823,7 +5048,8 @@
             "value": "iPhone Duoでは、内側のディスプレイに折り目をはさんで最大4つのペインを表示できます。"
           }
         }
-      }
+      },
+      "shouldGenerateSymbol": false
     },
     "On the unfolded inner display.": {
       "extractionState": "manual",
@@ -4846,7 +5072,8 @@
             "value": "開いた内側のディスプレイで使えます。"
           }
         }
-      }
+      },
+      "shouldGenerateSymbol": false
     },
     "One Free Layout": {
       "extractionState": "manual",
@@ -4893,7 +5120,8 @@
             "value": "保存できるレイアウトは1件まで無料です。Syrupなら好きなだけ保存できます。"
           }
         }
-      }
+      },
+      "shouldGenerateSymbol": false
     },
     "One saved layout is free; Syrup keeps as many as you like.": {
       "extractionState": "manual",
@@ -4916,7 +5144,8 @@
             "value": "保存できるレイアウトは1件まで無料。Syrupなら好きなだけ保存できます。"
           }
         }
-      }
+      },
+      "shouldGenerateSymbol": false
     },
     "Only %@. One time. No subscription!": {
       "extractionState": "manual",
@@ -4960,29 +5189,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "選択中のセルで${bookmark}を開く"
-          }
-        }
-      }
-    },
-    "Open any bookmark in the selected pane.": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Abre cualquier marcador en el panel seleccionado."
-          }
-        },
-        "fr-CA": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ouvre n’importe quel signet dans le volet sélectionné."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ブックマークを、選択中のペインで開けます。"
           }
         }
       }
@@ -5076,6 +5282,30 @@
           }
         }
       }
+    },
+    "Open any bookmark in the selected pane.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abre cualquier marcador en el panel seleccionado."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvre n’importe quel signet dans le volet sélectionné."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ブックマークを、選択中のペインで開けます。"
+          }
+        }
+      },
+      "shouldGenerateSymbol": false
     },
     "Open in Selected Pane": {
       "extractionState": "manual",
@@ -5380,7 +5610,8 @@
             "value": "%lld / %lldページ"
           }
         }
-      }
+      },
+      "shouldGenerateSymbol": false
     },
     "Pages on top, controls below.": {
       "extractionState": "manual",
@@ -5403,7 +5634,8 @@
             "value": "上にページ、下にコントロール。"
           }
         }
-      }
+      },
+      "shouldGenerateSymbol": false
     },
     "Pane %lld": {
       "extractionState": "manual",
@@ -5618,7 +5850,8 @@
             "value": "ポップアウトと全画面表示"
           }
         }
-      }
+      },
+      "shouldGenerateSymbol": false
     },
     "Pop out cells into their own windows": {
       "extractionState": "manual",
@@ -5689,7 +5922,8 @@
             "value": "状態"
           }
         }
-      }
+      },
+      "shouldGenerateSymbol": false
     },
     "Position %lld, %@": {
       "extractionState": "manual",
@@ -5784,7 +6018,8 @@
             "value": "Syrupをかけよう"
           }
         }
-      }
+      },
+      "shouldGenerateSymbol": false
     },
     "Preset": {
       "extractionState": "manual",
@@ -5879,7 +6114,8 @@
             "value": "プリセットとブックマーク"
           }
         }
-      }
+      },
+      "shouldGenerateSymbol": false
     },
     "Presets are part of Syrup. To apply, update, or manage presets you'll need Syrup.": {
       "extractionState": "manual",
@@ -5924,53 +6160,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "プライバシーポリシー"
-          }
-        }
-      }
-    },
-    "Restore failed. Please try again.": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Error al restaurar. Inténtalo de nuevo."
-          }
-        },
-        "fr-CA": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Échec de la restauration. Veuillez réessayer."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "復元に失敗しました。もう一度お試しください。"
-          }
-        }
-      },
-      "shouldGenerateSymbol": false
-    },
-    "Your purchase is waiting for approval.": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tu compra está esperando aprobación."
-          }
-        },
-        "fr-CA": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Votre achat est en attente d’approbation."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "購入は承認待ちです。"
           }
         }
       },
@@ -6021,7 +6210,8 @@
             "value": "発行元"
           }
         }
-      }
+      },
+      "shouldGenerateSymbol": false
     },
     "Purchase": {
       "extractionState": "manual",
@@ -6215,6 +6405,30 @@
       },
       "shouldGenerateSymbol": false
     },
+    "Rearrange cells": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reorganiza las celdas"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réorganisez les cellules"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "セルを並べ替え"
+          }
+        }
+      },
+      "shouldGenerateSymbol": false
+    },
     "Rearrangeable grid": {
       "extractionState": "manual",
       "localizations": {
@@ -6263,29 +6477,6 @@
       },
       "shouldGenerateSymbol": false
     },
-    "Reload on a timer": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Recarga con temporizador"
-          }
-        },
-        "fr-CA": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Actualisation minutée"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "タイマーで再読み込み"
-          }
-        }
-      }
-    },
     "Reload Page": {
       "localizations": {
         "es": {
@@ -6307,6 +6498,30 @@
           }
         }
       }
+    },
+    "Reload on a timer": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recarga con temporizador"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Actualisation minutée"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "タイマーで再読み込み"
+          }
+        }
+      },
+      "shouldGenerateSymbol": false
     },
     "Reload refreshes just the selected cell": {
       "extractionState": "manual",
@@ -6426,29 +6641,6 @@
         }
       }
     },
-    "Remove one": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Quitar uno"
-          }
-        },
-        "fr-CA": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "En retirer un"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "1つ減らす"
-          }
-        }
-      }
-    },
     "Remove Row": {
       "localizations": {
         "es": {
@@ -6470,6 +6662,30 @@
           }
         }
       }
+    },
+    "Remove one": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quitar uno"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En retirer un"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1つ減らす"
+          }
+        }
+      },
+      "shouldGenerateSymbol": false
     },
     "Rename": {
       "extractionState": "manual",
@@ -6681,6 +6897,30 @@
       },
       "shouldGenerateSymbol": false
     },
+    "Restore failed. Please try again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Error al restaurar. Inténtalo de nuevo."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Échec de la restauration. Veuillez réessayer."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "復元に失敗しました。もう一度お試しください。"
+          }
+        }
+      },
+      "shouldGenerateSymbol": false
+    },
     "Restore failed: %@": {
       "extractionState": "manual",
       "localizations": {
@@ -6846,7 +7086,8 @@
             "value": "行と列"
           }
         }
-      }
+      },
+      "shouldGenerateSymbol": false
     },
     "Save": {
       "extractionState": "manual",
@@ -6871,29 +7112,6 @@
         }
       },
       "shouldGenerateSymbol": false
-    },
-    "Save a layout": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Guarda un diseño"
-          }
-        },
-        "fr-CA": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Enregistre une disposition"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "レイアウトを保存"
-          }
-        }
-      }
     },
     "Save As…": {
       "extractionState": "manual",
@@ -6961,29 +7179,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "グリッドをプリセットとして保存"
-          }
-        }
-      }
-    },
-    "Save grid layouts and restore them anytime.": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Guarda diseños de cuadrícula y restáuralos cuando quieras."
-          }
-        },
-        "fr-CA": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Enregistre des dispositions de grille et restaure-les en tout temps."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "グリッドのレイアウトを保存して、いつでも復元できます。"
           }
         }
       }
@@ -7060,29 +7255,6 @@
       },
       "shouldGenerateSymbol": false
     },
-    "Save this layout": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Guardar este diseño"
-          }
-        },
-        "fr-CA": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Enregistrer cette disposition"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "このレイアウトを保存"
-          }
-        }
-      }
-    },
     "Save Your Layouts": {
       "extractionState": "manual",
       "localizations": {
@@ -7102,6 +7274,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "レイアウトを保存する"
+          }
+        }
+      },
+      "shouldGenerateSymbol": false
+    },
+    "Save a layout": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guarda un diseño"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistre une disposition"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "レイアウトを保存"
           }
         }
       },
@@ -7155,6 +7351,30 @@
       },
       "shouldGenerateSymbol": false
     },
+    "Save grid layouts and restore them anytime.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guarda diseños de cuadrícula y restáuralos cuando quieras."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistre des dispositions de grille et restaure-les en tout temps."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "グリッドのレイアウトを保存して、いつでも復元できます。"
+          }
+        }
+      },
+      "shouldGenerateSymbol": false
+    },
     "Save more layouts with Syrup": {
       "extractionState": "manual",
       "localizations": {
@@ -7174,6 +7394,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "Syrup でレイアウトをもっと保存"
+          }
+        }
+      },
+      "shouldGenerateSymbol": false
+    },
+    "Save this layout": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guardar este diseño"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistrer cette disposition"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このレイアウトを保存"
           }
         }
       },
@@ -7248,7 +7492,8 @@
             "value": "レイアウトを保存"
           }
         }
-      }
+      },
+      "shouldGenerateSymbol": false
     },
     "Save your open panes as a layout to bring them all back with one tap.": {
       "extractionState": "manual",
@@ -7339,6 +7584,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "検索"
+          }
+        }
+      },
+      "shouldGenerateSymbol": false
+    },
+    "Search Engine": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buscador"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moteur de recherche"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "検索エンジン"
           }
         }
       },
@@ -7440,29 +7709,6 @@
       },
       "shouldGenerateSymbol": false
     },
-    "Search Engine": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Buscador"
-          }
-        },
-        "fr-CA": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Moteur de recherche"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "検索エンジン"
-          }
-        }
-      }
-    },
     "Search or enter a URL": {
       "extractionState": "manual",
       "localizations": {
@@ -7508,7 +7754,8 @@
             "value": "検索またはアドレスを入力"
           }
         }
-      }
+      },
+      "shouldGenerateSymbol": false
     },
     "Search the library": {
       "extractionState": "manual",
@@ -7531,7 +7778,8 @@
             "value": "ライブラリを検索"
           }
         }
-      }
+      },
+      "shouldGenerateSymbol": false
     },
     "Set Grid Size": {
       "localizations": {
@@ -7624,7 +7872,8 @@
             "value": "グリッドを調整"
           }
         }
-      }
+      },
+      "shouldGenerateSymbol": false
     },
     "Share Layout": {
       "extractionState": "manual",
@@ -7815,7 +8064,8 @@
             "value": "ペインのサイズを調整"
           }
         }
-      }
+      },
+      "shouldGenerateSymbol": false
     },
     "Skip": {
       "extractionState": "manual",
@@ -7958,7 +8208,8 @@
             "value": "サポート"
           }
         }
-      }
+      },
+      "shouldGenerateSymbol": false
     },
     "Swap Panes": {
       "extractionState": "manual",
@@ -8275,7 +8526,8 @@
             "value": "セルをタップ"
           }
         }
-      }
+      },
+      "shouldGenerateSymbol": false
     },
     "Tap a cell, then use the address bar to open a page.": {
       "extractionState": "manual",
@@ -8298,7 +8550,8 @@
             "value": "セルをタップし、アドレスバーでページを開きます。"
           }
         }
-      }
+      },
+      "shouldGenerateSymbol": false
     },
     "Tap a pane": {
       "extractionState": "manual",
@@ -8321,7 +8574,8 @@
             "value": "ペインをタップ"
           }
         }
-      }
+      },
+      "shouldGenerateSymbol": false
     },
     "Tap a preset to bring that entire layout back in one go": {
       "extractionState": "manual",
@@ -8392,7 +8646,80 @@
             "value": "タップすると、選択中のセルで開きます。"
           }
         }
-      }
+      },
+      "shouldGenerateSymbol": false
+    },
+    "Tap the address bar on the right to open a page.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toca la barra de direcciones de la derecha para abrir una página."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Touche la barre d’adresse à droite pour ouvrir une page."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "右側のアドレスバーをタップしてページを開きます。"
+          }
+        }
+      },
+      "shouldGenerateSymbol": false
+    },
+    "Tap the address, type, and anything that is not a web address becomes a search.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toca la dirección y escribe: todo lo que no sea una dirección web se convierte en una búsqueda."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Touchez l'adresse et saisissez : tout ce qui n'est pas une adresse web devient une recherche."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アドレスをタップして入力します。Webアドレス以外は検索になります。"
+          }
+        }
+      },
+      "shouldGenerateSymbol": false
+    },
+    "Tap this pane, then tap the address bar on the right.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toca este panel y luego la barra de direcciones de la derecha."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Touche ce volet, puis la barre d’adresse à droite."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このペインをタップし、右側のアドレスバーをタップします。"
+          }
+        }
+      },
+      "shouldGenerateSymbol": false
     },
     "Tap this pane, then type an address below": {
       "extractionState": "manual",
@@ -8439,7 +8766,8 @@
             "value": "このペインをタップし、下のアドレス欄に入力します。"
           }
         }
-      }
+      },
+      "shouldGenerateSymbol": false
     },
     "Tap two cells to swap them": {
       "extractionState": "manual",
@@ -8652,7 +8980,8 @@
             "value": "下のバーで、選択中のペインを操作します。"
           }
         }
-      }
+      },
+      "shouldGenerateSymbol": false
     },
     "The bar at the bottom controls the selected pane. Tap a pane below to select it.": {
       "extractionState": "manual",
@@ -8699,7 +9028,8 @@
             "value": "サイドバー上部の検索欄で、ブックマークやプリセットを探せます。"
           }
         }
-      }
+      },
+      "shouldGenerateSymbol": false
     },
     "The grid button in the toolbar adds and removes rows and columns. Try it here.": {
       "extractionState": "manual",
@@ -8770,7 +9100,8 @@
             "value": "選択したセルが、アドレスバー、戻る、再読み込みの対象になります。"
           }
         }
-      }
+      },
+      "shouldGenerateSymbol": false
     },
     "The sidebar keeps bookmarks and presets, synced with iCloud across your devices": {
       "extractionState": "manual",
@@ -8820,6 +9151,30 @@
       },
       "shouldGenerateSymbol": false
     },
+    "The toolbar controls the selected pane.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La barra controla el panel seleccionado."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La barre d'outils commande le volet sélectionné."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ツールバーで選択中のペインを操作します。"
+          }
+        }
+      },
+      "shouldGenerateSymbol": false
+    },
     "The ••• menu": {
       "extractionState": "manual",
       "localizations": {
@@ -8841,7 +9196,8 @@
             "value": "••• メニュー"
           }
         }
-      }
+      },
+      "shouldGenerateSymbol": false
     },
     "The ••• menu adds panes, saves layouts and opens Settings": {
       "extractionState": "manual",
@@ -8934,7 +9290,8 @@
             "value": "3つ目と4つ目のペイン"
           }
         }
-      }
+      },
+      "shouldGenerateSymbol": false
     },
     "This Is Your Waffle": {
       "extractionState": "manual",
@@ -9173,7 +9530,32 @@
             "value": "再読み込みを長押しすると、ペインを自動更新できます。"
           }
         }
-      }
+      },
+      "shouldGenerateSymbol": false
+    },
+    "Try Again": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reintentar"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réessayer"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "再試行"
+          }
+        }
+      },
+      "shouldGenerateSymbol": false
     },
     "Turn your iPhone sideways to put the panes side by side": {
       "extractionState": "manual",
@@ -9244,7 +9626,8 @@
             "value": "折り目の両側に2つずつ。"
           }
         }
-      }
+      },
+      "shouldGenerateSymbol": false
     },
     "Two pages, one screen": {
       "extractionState": "manual",
@@ -9267,7 +9650,8 @@
             "value": "2つのページを1画面に"
           }
         }
-      }
+      },
+      "shouldGenerateSymbol": false
     },
     "Type a web address — or anything else, and Waffle searches for it": {
       "extractionState": "manual",
@@ -9312,54 +9696,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "ウェブアドレスや好きな言葉を入力すると、Waffleが検索します"
-          }
-        }
-      },
-      "shouldGenerateSymbol": false
-    },
-    "Tap the address bar on the right to open a page.": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Toca la barra de direcciones de la derecha para abrir una página."
-          }
-        },
-        "fr-CA": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Touche la barre d’adresse à droite pour ouvrir une page."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "右側のアドレスバーをタップしてページを開きます。"
-          }
-        }
-      },
-      "shouldGenerateSymbol": false
-    },
-    "Tap this pane, then tap the address bar on the right.": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Toca este panel y luego la barra de direcciones de la derecha."
-          }
-        },
-        "fr-CA": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Touche ce volet, puis la barre d’adresse à droite."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "このペインをタップし、右側のアドレスバーをタップします。"
           }
         }
       },
@@ -9410,7 +9746,8 @@
             "value": "下のアドレス欄にアドレスを入力してページを開きます。"
           }
         }
-      }
+      },
+      "shouldGenerateSymbol": false
     },
     "Type an address or a search": {
       "extractionState": "manual",
@@ -9433,76 +9770,8 @@
             "value": "アドレスまたは検索語を入力"
           }
         }
-      }
-    },
-    "Unfold for more": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Despliega para tener más"
-          }
-        },
-        "fr-CA": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Déplie pour en avoir plus"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "開くとさらに広がる"
-          }
-        }
-      }
-    },
-    "Unlimited layouts": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Diseños ilimitados"
-          }
-        },
-        "fr-CA": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dispositions illimitées"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "レイアウトは無制限"
-          }
-        }
-      }
-    },
-    "Up to four panes": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Hasta cuatro paneles"
-          }
-        },
-        "fr-CA": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Jusqu’à quatre volets"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "最大4つのペイン"
-          }
-        }
-      }
+      },
+      "shouldGenerateSymbol": false
     },
     "URL": {
       "extractionState": "manual",
@@ -9547,6 +9816,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "開いてもっと使う"
+          }
+        }
+      },
+      "shouldGenerateSymbol": false
+    },
+    "Unfold for more": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Despliega para tener más"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Déplie pour en avoir plus"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "開くとさらに広がる"
           }
         }
       },
@@ -9672,6 +9965,30 @@
       },
       "shouldGenerateSymbol": false
     },
+    "Unlimited layouts": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diseños ilimitados"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dispositions illimitées"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "レイアウトは無制限"
+          }
+        }
+      },
+      "shouldGenerateSymbol": false
+    },
     "Unlimited saved layouts": {
       "extractionState": "manual",
       "localizations": {
@@ -9763,6 +10080,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "名称未設定のプリセット"
+          }
+        }
+      },
+      "shouldGenerateSymbol": false
+    },
+    "Up to four panes": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hasta cuatro paneles"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jusqu’à quatre volets"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最大4つのペイン"
           }
         }
       },
@@ -9909,7 +10250,8 @@
             "value": "ツールバーのグリッドメニューで追加や削除ができます。"
           }
         }
-      }
+      },
+      "shouldGenerateSymbol": false
     },
     "Version %@ (%@)": {
       "extractionState": "manual",
@@ -10028,7 +10370,8 @@
             "value": "Waffleは%lld×%lldのグリッドまで無料です。Syrupを一度購入すると、残りの機能も使えます。"
           }
         }
-      }
+      },
+      "shouldGenerateSymbol": false
     },
     "Waffle is free to use in a %lld×%lld grid. A one-time Syrup purchase unlocks everything else.": {
       "extractionState": "manual",
@@ -10081,7 +10424,8 @@
             "value": "Waffleは複数のWebページをグリッドで同時に表示します。セルをタップして選びましょう。"
           }
         }
-      }
+      },
+      "shouldGenerateSymbol": false
     },
     "Waffle shows several webpages at once, side by side in a grid of cells. Keep your mail, news, scores, and video in view at the same time — no tab switching.": {
       "extractionState": "manual",
@@ -10131,6 +10475,30 @@
       },
       "shouldGenerateSymbol": false
     },
+    "Waffle shows two webpages at once, side by side, and both stay live. Follow your mail and the news, or the score and the stream, without switching tabs.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waffle muestra dos páginas web a la vez, una al lado de la otra, y las dos siguen en vivo. Sigue el correo y las noticias, o el marcador y la transmisión, sin cambiar de pestaña."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waffle affiche deux pages Web à la fois, côte à côte, et les deux restent actives. Suivez vos courriels et les nouvelles, ou le pointage et la diffusion, sans changer d’onglet."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waffleは2つのウェブページを左右に並べて同時に表示し、どちらもライブのままです。タブを切り替えずに、メールとニュース、あるいはスコアと配信を見続けられます。"
+          }
+        }
+      },
+      "shouldGenerateSymbol": false
+    },
     "Waffle stacks live pages in panes. Tap a pane, then use the bar below it.": {
       "extractionState": "manual",
       "localizations": {
@@ -10152,7 +10520,32 @@
             "value": "Waffleはページをペインに重ねて表示します。ペインをタップして、下のバーで操作します。"
           }
         }
-      }
+      },
+      "shouldGenerateSymbol": false
+    },
+    "Waffle stacks live pages in panes. Tap a pane, then use the toolbar along the edge.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waffle apila páginas en vivo en paneles. Toca un panel y usa la barra del borde."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waffle empile des pages en direct dans des volets. Touchez un volet, puis utilisez la barre d'outils sur le bord."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waffleはライブページをペインに重ねて表示します。ペインをタップして、端のツールバーを使います。"
+          }
+        }
+      },
+      "shouldGenerateSymbol": false
     },
     "Website": {
       "extractionState": "manual",
@@ -10175,7 +10568,8 @@
             "value": "Webサイト"
           }
         }
-      }
+      },
+      "shouldGenerateSymbol": false
     },
     "Welcome to Waffle": {
       "extractionState": "manual",
@@ -10270,7 +10664,8 @@
             "value": "購入は必須ではありません。SyrupはiPadやiPhone Duoでも機能を追加します。設定からいつでも確認できます。"
           }
         }
-      }
+      },
+      "shouldGenerateSymbol": false
     },
     "You never have to buy it. Syrup also works on iPad. Find it anytime in Settings.": {
       "extractionState": "manual",
@@ -10293,7 +10688,8 @@
             "value": "購入は必須ではありません。SyrupはiPadでも使えます。設定からいつでも確認できます。"
           }
         }
-      }
+      },
+      "shouldGenerateSymbol": false
     },
     "You will see Syrup after this tour, and anytime later in Settings.": {
       "extractionState": "manual",
@@ -10316,7 +10712,8 @@
             "value": "Syrupはこのツアーの後に表示され、設定からいつでも確認できます。"
           }
         }
-      }
+      },
+      "shouldGenerateSymbol": false
     },
     "You'll see Syrup right after this tour — and anytime later in Settings": {
       "extractionState": "manual",
@@ -10342,29 +10739,6 @@
       },
       "shouldGenerateSymbol": false
     },
-    "Your free grid fits %lld×%lld cells.": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tu cuadrícula gratuita admite %lld×%lld celdas."
-          }
-        },
-        "fr-CA": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ta grille gratuite compte %lld×%lld cellules."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "無料のグリッドは%lld×%lldセルです。"
-          }
-        }
-      }
-    },
     "Your Library": {
       "extractionState": "manual",
       "localizations": {
@@ -10384,6 +10758,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "ライブラリ"
+          }
+        }
+      },
+      "shouldGenerateSymbol": false
+    },
+    "Your free grid fits %lld×%lld cells.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu cuadrícula gratuita admite %lld×%lld celdas."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ta grille gratuite compte %lld×%lld cellules."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "無料のグリッドは%lld×%lldセルです。"
           }
         }
       },
@@ -10458,7 +10856,8 @@
             "value": "ライブラリ"
           }
         }
-      }
+      },
+      "shouldGenerateSymbol": false
     },
     "Your pages, side by side": {
       "extractionState": "manual",
@@ -10481,7 +10880,32 @@
             "value": "ページを並べて表示"
           }
         }
-      }
+      },
+      "shouldGenerateSymbol": false
+    },
+    "Your purchase is waiting for approval.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu compra está esperando aprobación."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Votre achat est en attente d’approbation."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "購入は承認待ちです。"
+          }
+        }
+      },
+      "shouldGenerateSymbol": false
     },
     "Your waffle grid lives in another window. Close this one to keep browsing there.": {
       "extractionState": "manual",
@@ -10502,342 +10926,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "ワッフルグリッドは別のウィンドウにあります。このウィンドウを閉じて、そちらで閲覧を続けてください。"
-          }
-        }
-      },
-      "shouldGenerateSymbol": false
-    },
-    "Waffle shows two webpages at once, side by side, and both stay live. Follow your mail and the news, or the score and the stream, without switching tabs.": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Waffle muestra dos páginas web a la vez, una al lado de la otra, y las dos siguen en vivo. Sigue el correo y las noticias, o el marcador y la transmisión, sin cambiar de pestaña."
-          }
-        },
-        "fr-CA": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Waffle affiche deux pages Web à la fois, côte à côte, et les deux restent actives. Suivez vos courriels et les nouvelles, ou le pointage et la diffusion, sans changer d’onglet."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Waffleは2つのウェブページを左右に並べて同時に表示し、どちらもライブのままです。タブを切り替えずに、メールとニュース、あるいはスコアと配信を見続けられます。"
-          }
-        }
-      },
-      "shouldGenerateSymbol": false
-    },
-    "Fold your iPhone Duo shut to stack the panes one above the other": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cierra tu iPhone Duo para apilar los paneles uno encima del otro"
-          }
-        },
-        "fr-CA": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Refermez votre iPhone Duo pour empiler les volets l’un au-dessus de l’autre"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iPhone Duoを閉じると、ペインが上下に並びます"
-          }
-        }
-      },
-      "shouldGenerateSymbol": false
-    },
-    "Can't Open This Page": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No se puede abrir esta página"
-          }
-        },
-        "fr-CA": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Impossible d’ouvrir cette page"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "このページを開けません"
-          }
-        }
-      },
-      "shouldGenerateSymbol": false
-    },
-    "Try Again": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Reintentar"
-          }
-        },
-        "fr-CA": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Réessayer"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "再試行"
-          }
-        }
-      },
-      "shouldGenerateSymbol": false
-    },
-    "Check your connection and the address, then try again.": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Revisa tu conexión y la dirección, e inténtalo de nuevo."
-          }
-        },
-        "fr-CA": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vérifiez votre connexion et l’adresse, puis réessayez."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "接続とアドレスを確認して、もう一度お試しください。"
-          }
-        }
-      },
-      "shouldGenerateSymbol": false
-    },
-    "Address": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dirección"
-          }
-        },
-        "fr-CA": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Adresse"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "アドレス"
-          }
-        }
-      },
-      "shouldGenerateSymbol": false
-    },
-    "Go": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ir"
-          }
-        },
-        "fr-CA": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aller"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "移動"
-          }
-        }
-      },
-      "shouldGenerateSymbol": false
-    },
-    "Edit the address": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Edita la dirección"
-          }
-        },
-        "fr-CA": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Modifier l'adresse"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "アドレスを編集"
-          }
-        }
-      },
-      "shouldGenerateSymbol": false
-    },
-    "Grids up to %lld×%lld (free is %lld×%lld)": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cuadrículas de hasta %lld×%lld (gratis: %lld×%lld)"
-          }
-        },
-        "fr-CA": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Grilles jusqu'à %lld×%lld (gratuit : %lld×%lld)"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "最大%lld×%lldのグリッド（無料は%lld×%lld）"
-          }
-        }
-      },
-      "shouldGenerateSymbol": false
-    },
-    "Rearrange cells": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Reorganiza las celdas"
-          }
-        },
-        "fr-CA": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Réorganisez les cellules"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "セルを並べ替え"
-          }
-        }
-      },
-      "shouldGenerateSymbol": false
-    },
-    "Create and update Presets": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Crea y actualiza preajustes"
-          }
-        },
-        "fr-CA": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Créez et mettez à jour des préréglages"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "プリセットを作成・更新"
-          }
-        }
-      },
-      "shouldGenerateSymbol": false
-    },
-    "Waffle stacks live pages in panes. Tap a pane, then use the toolbar along the edge.": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Waffle apila páginas en vivo en paneles. Toca un panel y usa la barra del borde."
-          }
-        },
-        "fr-CA": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Waffle empile des pages en direct dans des volets. Touchez un volet, puis utilisez la barre d'outils sur le bord."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Waffleはライブページをペインに重ねて表示します。ペインをタップして、端のツールバーを使います。"
-          }
-        }
-      },
-      "shouldGenerateSymbol": false
-    },
-    "The toolbar controls the selected pane.": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "La barra controla el panel seleccionado."
-          }
-        },
-        "fr-CA": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "La barre d'outils commande le volet sélectionné."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ツールバーで選択中のペインを操作します。"
-          }
-        }
-      },
-      "shouldGenerateSymbol": false
-    },
-    "Tap the address, type, and anything that is not a web address becomes a search.": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Toca la dirección y escribe: todo lo que no sea una dirección web se convierte en una búsqueda."
-          }
-        },
-        "fr-CA": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Touchez l'adresse et saisissez : tout ce qui n'est pas une adresse web devient une recherche."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "アドレスをタップして入力します。Webアドレス以外は検索になります。"
           }
         }
       },
