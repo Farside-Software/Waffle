@@ -184,6 +184,6 @@ enum SettingsLinks {
     /// Opens the App Store's write-a-review page directly.
     static let writeReview = URL(string: "https://apps.apple.com/app/id6751783473?action=write-review")!
     /// What "Share Waffle" hands to the share sheet.
-    static let shareApp = Company.page("/go/waffle?ct=share_app")
+    static let shareApp = Company.page("/go/waffle?ct=inapp_share")
 }
 #endif

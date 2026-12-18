@@ -5,7 +5,7 @@
 //  Decides when to ask for an App Store review. Waffle asks at a value moment instead of
 //  the old fifth launch: when the user saves their second preset, or the first time a
 //  3x3-or-larger grid is shown, or when a saved layout is opened for the third time — and
-//  never more than once per app version. The `record…` calls only count and say whether a
+//  never more than once per app version and never within 120 days of the last prompt. The `record…` calls only count and say whether a
 //  moment is eligible; the caller delivers the prompt later (after the toast, never during
 //  a paywall or error) and then calls `claimPrompt(for:)`. Counters live behind
 //  `KeyValueStoring` so the policy is host-testable with a fake store.
@@ -21,6 +21,7 @@ public struct ReviewMilestonePolicy {
         public static let layoutOpenCount = "reviewLayoutOpenCount"
         public static let hasOpenedLargeGrid = "reviewHasOpenedLargeGrid"
         public static let lastPromptedVersion = "lastReviewPromptVersion"
+        public static let lastPromptedDate = "lastReviewPromptDate"
     }
 
     /// The preset save (1-based) that earns a prompt.
@@ -29,11 +30,16 @@ public struct ReviewMilestonePolicy {
     public static let layoutOpenMilestone = 3
     /// A grid counts as "large" when both dimensions reach this.
     public static let largeGridMinimum = 3
+    /// Never more often than this, whatever the version.
+    public static let minimumDaysBetweenPrompts = 120
 
     private let defaults: any KeyValueStoring
 
-    public init(defaults: any KeyValueStoring = UserDefaults.standard) {
+    private let now: () -> Date
+
+    public init(defaults: any KeyValueStoring = UserDefaults.standard, now: @escaping () -> Date = Date.init) {
         self.defaults = defaults
+        self.now = now
     }
 
     public var presetSaveCount: Int { defaults.integer(forKey: Keys.presetSaveCount) }
@@ -70,7 +76,12 @@ public struct ReviewMilestonePolicy {
     /// Marks `appVersion` as prompted. Returns false when it already was (nothing to ask).
     public func claimPrompt(for appVersion: String) -> Bool {
         guard lastPromptedVersion != appVersion else { return false }
+        let last = defaults.integer(forKey: Keys.lastPromptedDate)
+        if last > 0, now().timeIntervalSince1970 - TimeInterval(last) < Double(Self.minimumDaysBetweenPrompts) * 86_400 {
+            return false
+        }
         defaults.set(appVersion, forKey: Keys.lastPromptedVersion)
+        defaults.set(Int(now().timeIntervalSince1970), forKey: Keys.lastPromptedDate)
         return true
     }
 }
