@@ -148,8 +148,9 @@ public struct SyrupView: View {
 
             Button {
                 Task {
-                    let ok = await store.restore()
-                    if ok {
+                    // Only a real restore closes the sheet; otherwise the store's inline message
+                    // (nothing to restore, or the failure) stays visible above the buttons.
+                    if await store.restore() == .restored {
                         onPurchased?()
                     }
                 }

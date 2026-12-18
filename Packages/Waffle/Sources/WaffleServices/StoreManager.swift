@@ -10,6 +10,35 @@ import Foundation
 import StoreKit
 import WaffleCore
 
+/// What a Restore Purchases tap achieved. `AppStore.sync()` succeeding only means the sync ran,
+/// so the result is decided by whether Syrup is actually entitled afterwards.
+public enum RestoreResult: Equatable, Sendable {
+    case restored
+    case nothingToRestore
+    case failed
+}
+
+/// The StoreKit calls restore depends on, so the restore outcome is testable without StoreKit.
+@MainActor
+public protocol StoreSyncing {
+    /// Asks the App Store to sync the user's transactions (may prompt for sign-in).
+    func sync() async throws
+    /// Whether the user holds a verified, unrevoked entitlement to the product.
+    func hasEntitlement(productID: String) async -> Bool
+}
+
+struct LiveStoreSync: StoreSyncing {
+    func sync() async throws { try await AppStore.sync() }
+
+    func hasEntitlement(productID: String) async -> Bool {
+        for await result in Transaction.currentEntitlements {
+            guard case .verified(let transaction) = result else { continue }
+            if transaction.productID == productID, transaction.revocationDate == nil { return true }
+        }
+        return false
+    }
+}
+
 @MainActor
 @Observable
 public final class StoreManager: EntitlementProviding {
@@ -21,9 +50,16 @@ public final class StoreManager: EntitlementProviding {
     private var updatesTask: Task<Void, Never>?
 
     private let productID = "syrup_2_99"
+    private let storeSync: StoreSyncing
 
     public init() {
+        self.storeSync = LiveStoreSync()
         Task { await self.configure() }
+    }
+
+    /// Test seam: a fake sync source, and no StoreKit product loading or transaction observing.
+    init(storeSync: StoreSyncing) {
+        self.storeSync = storeSync
     }
 
     private func clearError() { errorMessage = nil }
@@ -69,7 +105,9 @@ public final class StoreManager: EntitlementProviding {
             case .userCancelled:
                 return false
             case .pending:
-                // Pending (Ask to Buy, etc.)
+                // Ask to Buy: the purchase completes later via `Transaction.updates`, so say so
+                // instead of leaving the sheet looking like nothing happened.
+                errorMessage = String(localized: "Your purchase is waiting for approval.")
                 return false
             @unknown default:
                 return false
@@ -80,18 +118,23 @@ public final class StoreManager: EntitlementProviding {
         }
     }
 
-    public func restore() async -> Bool {
+    /// Syncs with the App Store, then reports whether Syrup is actually entitled. Sets
+    /// `errorMessage` for the two unsuccessful outcomes so the paywall can show it inline.
+    public func restore() async -> RestoreResult {
         isLoading = true
         clearError()
         defer { isLoading = false }
         do {
-            try await AppStore.sync()
-            await updateEntitlements()
-            return true
+            try await storeSync.sync()
         } catch {
             errorMessage = String(localized: "Restore failed: \(error.localizedDescription)")
-            return false
+            return .failed
         }
+        let entitled = await storeSync.hasEntitlement(productID: productID)
+        isPurchased = entitled
+        if entitled { return .restored }
+        errorMessage = String(localized: "No earlier purchase was found")
+        return .nothingToRestore
     }
 
     // MARK: - Entitlements
@@ -103,13 +146,7 @@ public final class StoreManager: EntitlementProviding {
     /// `revocationDate` is checked anyway so a revocation observed via `Transaction.updates`
     /// never leaves Syrup enabled.
     private func updateEntitlements() async {
-        var hasSyrup = false
-        for await result in Transaction.currentEntitlements {
-            guard case .verified(let transaction) = result else { continue }
-            guard transaction.productID == productID, transaction.revocationDate == nil else { continue }
-            hasSyrup = true
-        }
-        self.isPurchased = hasSyrup
+        self.isPurchased = await storeSync.hasEntitlement(productID: productID)
     }
 
     private func startObservingTransactionsIfNeeded() {

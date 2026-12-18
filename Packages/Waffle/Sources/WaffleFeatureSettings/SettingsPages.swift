@@ -10,6 +10,7 @@
 import SwiftUI
 import WaffleCore
 import WaffleDesignSystem
+import WaffleServices
 
 extension SettingsView {
 
@@ -102,7 +103,11 @@ extension SettingsView {
                     isRestoring = true
                     let restored = await restorePurchases()
                     isRestoring = false
-                    restoreMessage = restored ? "Syrup restored. Thank you!" : "No earlier purchase was found"
+                    restoreMessage = switch restored {
+                    case .restored: "Syrup restored. Thank you!"
+                    case .nothingToRestore: "No earlier purchase was found"
+                    case .failed: "Restore failed. Please try again."
+                    }
                 }
             } label: {
                 HStack {

@@ -53,9 +53,13 @@ struct ReviewMilestonePolicyTests {
 
     @Test("claiming marks the version and refuses a second claim")
     func claimOncePerVersion() {
-        let policy = ReviewMilestonePolicy(defaults: FakeKeyValueStore())
+        var date = Date(timeIntervalSince1970: 1_800_000_000)
+        let policy = ReviewMilestonePolicy(defaults: FakeKeyValueStore(), now: { date })
         #expect(policy.claimPrompt(for: "1.5.0") == true)
         #expect(policy.claimPrompt(for: "1.5.0") == false)
+        date.addTimeInterval(30 * 86_400)
+        #expect(policy.claimPrompt(for: "1.6.0") == false, "a new version still waits out the 120-day cooldown")
+        date.addTimeInterval(100 * 86_400)
         #expect(policy.claimPrompt(for: "1.6.0") == true)
     }
 
