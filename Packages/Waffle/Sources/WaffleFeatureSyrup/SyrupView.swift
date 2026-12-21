@@ -118,6 +118,7 @@ public struct SyrupView: View {
                 Text(msg)
                     .font(.footnote)
                     .foregroundStyle(.red)
+                    .fixedSize(horizontal: false, vertical: true)
             }
 
             purchaseButtons
@@ -137,7 +138,7 @@ public struct SyrupView: View {
                 }
             } label: {
                 HStack {
-                    if store.isLoading { ProgressView() }
+                    if store.isLoading && !store.isRestoring { ProgressView() }
                     Text("Buy Syrup")
                         .bold()
                         .fixedSize(horizontal: false, vertical: true)
@@ -155,8 +156,11 @@ public struct SyrupView: View {
                     }
                 }
             } label: {
-                Text("Restore Purchases")
-                    .fixedSize(horizontal: false, vertical: true)
+                HStack {
+                    if store.isRestoring { ProgressView() }
+                    Text("Restore Purchases")
+                        .fixedSize(horizontal: false, vertical: true)
+                }
             }
             .buttonStyle(.waffleSecondary)
             .disabled(store.isLoading)
@@ -278,6 +282,7 @@ public struct SyrupView: View {
                 Text(msg)
                     .font(.footnote)
                     .foregroundStyle(.red)
+                    .fixedSize(horizontal: false, vertical: true)
             }
             purchaseButtons
         }

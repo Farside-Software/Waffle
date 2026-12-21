@@ -16,7 +16,11 @@ import WaffleCore
 @MainActor
 private final class FakeEntitlements: EntitlementProviding {
     var isPurchased: Bool
-    init(isPurchased: Bool = false) { self.isPurchased = isPurchased }
+    var hasResolvedEntitlements: Bool
+    init(isPurchased: Bool = false, hasResolvedEntitlements: Bool = true) {
+        self.isPurchased = isPurchased
+        self.hasResolvedEntitlements = hasResolvedEntitlements
+    }
 }
 
 @MainActor
@@ -452,5 +456,79 @@ struct SessionControllerTests {
         #expect(session.savePaneLayout())
         let names = try session.loadPresets().map(\.name)
         #expect(Set(names) == ["Wikipedia + Apple", "Wikipedia + Apple 2"])
+    }
+
+    // MARK: - Pane gating on iPhone and iPhone Duo
+
+    private func makePhoneSession(purchased: Bool, resolved: Bool = true, mode: PaneMode = .inner) throws -> (SessionController, FakeEntitlements) {
+        let storeURL = URL.temporaryDirectory.appending(path: "waffle-test-\(UUID().uuidString).store")
+        let config = ModelConfiguration(url: storeURL, cloudKitDatabase: .none)
+        let container = try ModelContainer(for: Bookmark.self, Preset.self, configurations: config)
+        let entitlements = FakeEntitlements(isPurchased: purchased, hasResolvedEntitlements: resolved)
+        let session = SessionController(
+            container: container,
+            defaults: FakeKeyValueStore(),
+            entitlements: entitlements,
+            appVersion: "2.0.3",
+            blocksContent: false,
+            reviewDelay: .zero
+        )
+        session.usesPaneWorkspace = true
+        session.paneMode = mode
+        session.makeInitialPhonePanes()
+        return (session, entitlements)
+    }
+
+    @Test func gridShortcutOnUnfoldedDuoStopsAtTwoPanesWithoutSyrup() throws {
+        let (session, _) = try makePhoneSession(purchased: false)
+        session.handle(.setGrid(rows: 2, cols: 2))
+        #expect(session.grid.paneCount == 2)
+        #expect(session.grid.rowCount == 1)
+        #expect(session.presentSyrupSheet)
+        #expect(session.syrupTrigger == .thirdPane)
+    }
+
+    @Test func gridShortcutOnUnfoldedDuoOpensFourPanesWithSyrup() throws {
+        let (session, _) = try makePhoneSession(purchased: true)
+        session.handle(.setGrid(rows: 2, cols: 2))
+        #expect(session.grid.paneCount == 4)
+        #expect(session.grid.rowCount == 1)
+        #expect(!session.presentSyrupSheet)
+    }
+
+    @Test func gridShortcutOnAClosedDuoStaysAtTwoPanesEvenWithSyrup() throws {
+        let (session, _) = try makePhoneSession(purchased: true, mode: .compact)
+        session.handle(.setGrid(rows: 1, cols: 4))
+        #expect(session.grid.paneCount == 2)
+    }
+
+    @Test func gridShortcutCanCloseDownToOnePane() throws {
+        let (session, _) = try makePhoneSession(purchased: false)
+        session.handle(.setGrid(rows: 1, cols: 1))
+        #expect(session.grid.paneCount == 1)
+        #expect(!session.presentSyrupSheet)
+    }
+
+    @Test func ownersPanesSurviveLaunchUntilThePurchaseStateIsKnown() throws {
+        let (session, entitlements) = try makePhoneSession(purchased: true)
+        session.setPaneCount(4)
+        #expect(session.grid.paneCount == 4)
+
+        // Launch: the App Store has not answered yet, so the owner looks like a free user.
+        entitlements.isPurchased = false
+        entitlements.hasResolvedEntitlements = false
+        session.adaptWorkspaceToEntitlement()
+        #expect(session.grid.paneCount == 4)
+
+        // Answered: still an owner, nothing closes.
+        entitlements.isPurchased = true
+        entitlements.hasResolvedEntitlements = true
+        session.adaptWorkspaceToEntitlement()
+        #expect(session.grid.paneCount == 4)
+
+        // Refunded: back to the free two.
+        entitlements.isPurchased = false
+        session.adaptWorkspaceToEntitlement()
+        #expect(session.grid.paneCount == 2)
     }
 }

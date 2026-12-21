@@ -69,6 +69,13 @@ public final class SessionController {
 
     public var presentSyrupSheet = false
 
+    /// True on iPhone and iPhone Duo, where the grid is a single row of panes. Set once at
+    /// launch, so shortcuts and links that arrive before the first view obey the pane limits.
+    public var usesPaneWorkspace = false
+
+    /// The display the pane workspace is on right now (kept current by `PhoneMainView`).
+    public var paneMode: PaneMode = .compact
+
     /// Number of main-window scenes currently hosting the browsing UI.
     /// Runtime-only (never persisted): a `WebPage` crashes WebKit when hosted by two
     /// `WebView`s, so only the scene that claims this may show the grid, and detached
@@ -149,6 +156,14 @@ public final class SessionController {
         return entitlements.isPurchased
     }
 
+    /// False until the purchase state has been read once.
+    public var hasResolvedEntitlements: Bool {
+        #if DEBUG
+        if UserDefaults.standard.bool(forKey: "WaffleDebugSyrup") { return true }
+        #endif
+        return entitlements.hasResolvedEntitlements
+    }
+
     public var canUseRearrange: Bool { isSyrupEnabled }
     public var canUsePopout: Bool { isSyrupEnabled }
     public var canUseFullscreen: Bool { isSyrupEnabled }
@@ -171,6 +186,10 @@ public final class SessionController {
     /// - Returns: true when the preset was applied.
     @discardableResult
     public func applyPreset(_ preset: Preset) -> Bool {
+        if usesPaneWorkspace {
+            // A phone opens a saved layout as panes, trimmed to the display and the plan.
+            return applyPaneLayout(preset, mode: paneMode)
+        }
         guard canMakePresets else {
             requestSyrup()
             return false
@@ -185,6 +204,12 @@ public final class SessionController {
 
     /// Resizes the grid, presenting the upsell when the request exceeds free limits.
     public func setGridSize(rows: Int, cols: Int) {
+        if usesPaneWorkspace {
+            // On a phone a grid is that many panes: panes three and four are Syrup, however
+            // the request arrives (Shortcuts, a link, a hardware keyboard).
+            setPaneCount(max(1, rows) * max(1, cols))
+            return
+        }
         if !isSyrupEnabled && (rows > maxRows || cols > maxCols) {
             requestSyrup()
         }
@@ -206,6 +231,9 @@ public final class SessionController {
     /// are Syrup). Display-independent on purpose: the Duo's outer display must not
     /// discard panes the inner display is showing.
     public func adaptWorkspaceToEntitlement() {
+        // Until the App Store has answered, an owner looks like a free user: wait, so their
+        // third and fourth panes are not closed at launch.
+        guard hasResolvedEntitlements else { return }
         grid.adaptToPanes(maxPanes: PaneLimits.entitlementMax(isSyrupEnabled: isSyrupEnabled))
     }
 
@@ -232,6 +260,27 @@ public final class SessionController {
             case .displayFits(let count): errorHandler.showToast(String(localized: "This display fits \(count) panes"))
             }
             return false
+        }
+    }
+
+    /// Grows or shrinks the phone workspace to `target` panes, within the display and the
+    /// plan. Asking for more than the free two without Syrup presents the paywall and
+    /// opens only what is allowed.
+    public func setPaneCount(_ target: Int) {
+        let target = max(1, target)
+        if !isSyrupEnabled && target > PaneLimits.maxFreePanes {
+            requestSyrup(for: .thirdPane)
+        }
+        let allowed = paneLimit(for: paneMode)
+        if grid.paneCount == 0 { grid.makeInitialItem() }
+        if target > grid.paneCount {
+            while grid.paneCount < min(target, allowed) {
+                guard grid.addPane() != nil else { break }
+            }
+        } else {
+            while grid.paneCount > target, let last = grid.panes.last {
+                grid.removePane(last)
+            }
         }
     }
 

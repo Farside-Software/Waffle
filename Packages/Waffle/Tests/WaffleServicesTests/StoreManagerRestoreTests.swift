@@ -8,6 +8,7 @@
 //
 
 import Foundation
+import StoreKit
 import Testing
 @testable import WaffleServices
 
@@ -48,5 +49,29 @@ struct StoreManagerRestoreTests {
         #expect(result == .failed)
         #expect(store.isPurchased == false)
         #expect(store.errorMessage != nil)
+    }
+
+    @Test func restoreFindsAPurchaseEvenWhenTheSyncFails() async {
+        let store = StoreManager(storeSync: FakeStoreSync(entitled: true, syncError: URLError(.notConnectedToInternet)))
+        let result = await store.restore()
+        #expect(result == .restored)
+        #expect(store.isPurchased)
+        #expect(store.errorMessage == nil)
+    }
+
+    @Test func cancellingTheSignInIsNotAFailure() async {
+        let store = StoreManager(storeSync: FakeStoreSync(entitled: false, syncError: StoreKitError.userCancelled))
+        let result = await store.restore()
+        #expect(result == .cancelled)
+        #expect(store.errorMessage == nil)
+        #expect(store.isLoading == false)
+        #expect(store.isRestoring == false)
+    }
+
+    @Test func entitlementsCountAsResolvedOnlyAfterTheyAreRead() async {
+        let store = StoreManager(storeSync: FakeStoreSync(entitled: true))
+        #expect(store.hasResolvedEntitlements == false)
+        _ = await store.restore()
+        #expect(store.hasResolvedEntitlements)
     }
 }

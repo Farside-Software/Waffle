@@ -50,6 +50,13 @@ public protocol LibraryIndexing {
 @MainActor
 public protocol EntitlementProviding: AnyObject {
     var isPurchased: Bool { get }
+    /// False until the purchase state has been read once. `isPurchased` is false while
+    /// this is false, so nothing an owner has may be taken away before it turns true.
+    var hasResolvedEntitlements: Bool { get }
+}
+
+public extension EntitlementProviding {
+    var hasResolvedEntitlements: Bool { true }
 }
 
 // MARK: - Intent donation

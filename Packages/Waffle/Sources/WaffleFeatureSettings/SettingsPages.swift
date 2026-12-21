@@ -106,6 +106,7 @@ extension SettingsView {
                     restoreMessage = switch restored {
                     case .restored: "Syrup restored. Thank you!"
                     case .nothingToRestore: "No earlier purchase was found"
+                    case .cancelled: nil
                     case .failed: "Restore failed. Please try again."
                     }
                 }

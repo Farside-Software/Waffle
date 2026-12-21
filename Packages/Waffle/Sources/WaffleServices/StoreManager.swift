@@ -15,6 +15,8 @@ import WaffleCore
 public enum RestoreResult: Equatable, Sendable {
     case restored
     case nothingToRestore
+    /// The user backed out of the App Store sign-in. Not a failure: nothing to report.
+    case cancelled
     case failed
 }
 
@@ -46,6 +48,12 @@ public final class StoreManager: EntitlementProviding {
     public private(set) var errorMessage: String? = nil
     public private(set) var product: Product? = nil
     public private(set) var isPurchased: Bool = false
+    /// False until the App Store has been asked once whether Syrup is owned. `isPurchased`
+    /// is false until then, so nothing an owner has may be taken away while this is false.
+    public private(set) var hasResolvedEntitlements: Bool = false
+    /// True while a restore is in flight (a subset of `isLoading`), so the paywall can show
+    /// progress on the button that was tapped.
+    public private(set) var isRestoring: Bool = false
 
     private var updatesTask: Task<Void, Never>?
 
@@ -122,17 +130,29 @@ public final class StoreManager: EntitlementProviding {
     /// `errorMessage` for the two unsuccessful outcomes so the paywall can show it inline.
     public func restore() async -> RestoreResult {
         isLoading = true
+        isRestoring = true
         clearError()
-        defer { isLoading = false }
+        defer {
+            isLoading = false
+            isRestoring = false
+        }
+        var syncError: (any Error)?
         do {
             try await storeSync.sync()
         } catch {
-            errorMessage = String(localized: "Restore failed: \(error.localizedDescription)")
-            return .failed
+            syncError = error
         }
+        // Read the entitlement whether or not the sync ran: a purchase already known to this
+        // device counts even when the App Store could not be reached.
         let entitled = await storeSync.hasEntitlement(productID: productID)
         isPurchased = entitled
+        hasResolvedEntitlements = true
         if entitled { return .restored }
+        if let syncError {
+            if case StoreKitError.userCancelled = syncError { return .cancelled }
+            errorMessage = String(localized: "Restore failed: \(syncError.localizedDescription)")
+            return .failed
+        }
         errorMessage = String(localized: "No earlier purchase was found")
         return .nothingToRestore
     }
@@ -147,6 +167,7 @@ public final class StoreManager: EntitlementProviding {
     /// never leaves Syrup enabled.
     private func updateEntitlements() async {
         self.isPurchased = await storeSync.hasEntitlement(productID: productID)
+        self.hasResolvedEntitlements = true
     }
 
     private func startObservingTransactionsIfNeeded() {

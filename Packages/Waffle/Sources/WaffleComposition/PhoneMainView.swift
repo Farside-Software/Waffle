@@ -253,7 +253,14 @@ public struct PhoneMainView: View {
         .waffleAnimation(.snappy, value: showAddressCard)
         .waffleAnimation(.snappy, value: showLayoutsSheet)
         .waffleAnimation(.snappy, value: session.presentSyrupSheet)
+        .onChange(of: mode, initial: true) { _, newMode in session.paneMode = newMode }
+        // The purchase state arrives after the first frame, and can change later (a refund,
+        // a family member leaving): fit the panes to it whenever it does.
+        .onChange(of: session.hasResolvedEntitlements) { _, _ in session.adaptWorkspaceToEntitlement() }
+        .onChange(of: session.isSyrupEnabled) { _, _ in session.adaptWorkspaceToEntitlement() }
         .onAppear {
+            session.usesPaneWorkspace = true
+            session.paneMode = mode
             grid.contentBlocking.start()
             if !grid.restoreFromSnapshotIfAvailable() {
                 session.makeInitialPhonePanes()

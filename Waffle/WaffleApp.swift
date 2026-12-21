@@ -31,6 +31,7 @@ struct WaffleApp: App {
             activityAnnotator: BrowsingActivityAnnotator(),
             reviewRequester: AppStoreReviewRequester()
         )
+        session.usesPaneWorkspace = RootView.usesPhoneWorkspace
         self.session = session
 
         // Expose the session to App Intents (Siri, Shortcuts, Spotlight actions).
